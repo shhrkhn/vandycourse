@@ -1,0 +1,465 @@
+/* docs/demo/styles.css
+ *
+ * Styling for the static YES course-search mock (SPEC.md sections 3-5.1).
+ *
+ * Two distinct visual languages live in this file on purpose:
+ *   1. The "YES chrome" -- deliberately plain, dense, institutional, so it
+ *      reads as real enterprise university software.
+ *   2. The .rmp-badge block -- lifted VERBATIM from src/content/badge.ts.
+ *      Those values are pinned by SPEC 5.1 and are not open to redesign.
+ *
+ * No web fonts, no external resources of any kind. System font stack only.
+ */
+
+/* ------------------------------------------------------------------ *
+ * Reset / page shell
+ * ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  /* Bottom padding kept small so the 8-row table plus both footnotes clear
+   * the pinned 1000x680 recording viewport without a scrollbar (SPEC 7.1). */
+  padding: 0 0 12px;
+  background: #e9e8e5;
+  color: #262421;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Fixed max-width so the recorded GIF frame is stable (SPEC 3, 7.1). */
+#demo-root {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-left: 1px solid #cfcdc9;
+  border-right: 1px solid #cfcdc9;
+  border-bottom: 1px solid #cfcdc9;
+}
+
+/* ------------------------------------------------------------------ *
+ * Masthead + tab strip (institutional chrome)
+ * ------------------------------------------------------------------ */
+
+.yes-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 16px;
+  background: #201d1b;
+  border-bottom: 3px solid #cfae70;
+  color: #f3f1ee;
+}
+
+.yes-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.yes-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: #cfae70;
+  color: #201d1b;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  transform: translateY(3px);
+}
+
+.yes-brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.yes-brand-sub {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: #b9b3aa;
+}
+
+.yes-session {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #cbc5bc;
+  white-space: nowrap;
+}
+
+.yes-session .yes-sep {
+  color: #6b645b;
+}
+
+.yes-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 0 8px;
+  background: #f4f3f1;
+  border-bottom: 1px solid #cfcdc9;
+}
+
+.yes-tab {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #4a4640;
+  border: 1px solid transparent;
+  border-bottom: none;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+
+.yes-tab-active {
+  background: #ffffff;
+  color: #1f1d1a;
+  font-weight: 600;
+  border-color: #cfcdc9;
+}
+
+/* ------------------------------------------------------------------ *
+ * Panel
+ * ------------------------------------------------------------------ */
+
+.yes-panel {
+  padding: 14px 16px 12px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Fabrication disclaimer (SPEC 9) -- always visible, above the table,
+ * and high enough on the page to sit inside the 1000x720 recorded frame.
+ * ------------------------------------------------------------------ */
+
+#demo-disclaimer {
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  background: #fff8e1;
+  border: 1px solid #e6c86a;
+  border-left: 4px solid #cfae70;
+  border-radius: 3px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4a3c14;
+}
+
+#demo-disclaimer strong {
+  color: #3a2e08;
+}
+
+/* ------------------------------------------------------------------ *
+ * Panel heading + toolbar
+ * ------------------------------------------------------------------ */
+
+.yes-panel-head {
+  padding-bottom: 8px;
+  border-bottom: 2px solid #201d1b;
+}
+
+.yes-panel-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #1f1d1a;
+}
+
+.yes-panel-meta {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: #6d6862;
+}
+
+.yes-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  margin: 0 0 8px;
+  background: #f4f3f1;
+  border: 1px solid #d9d7d3;
+  border-top: none;
+}
+
+.yes-toolbar-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #6d6862;
+}
+
+.yes-toolbar-note {
+  font-size: 11.5px;
+  color: #6d6862;
+}
+
+#demo-toggle {
+  padding: 6px 14px;
+  min-width: 156px;
+  background: #1f4e79;
+  color: #ffffff;
+  border: 1px solid #163a5a;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+#demo-toggle:hover {
+  background: #24598b;
+}
+
+#demo-toggle:focus-visible {
+  outline: 2px solid #cfae70;
+  outline-offset: 2px;
+}
+
+#demo-toggle[aria-pressed="true"] {
+  background: #3f4a52;
+  border-color: #2b333a;
+}
+
+#demo-toggle[aria-pressed="true"]:hover {
+  background: #4a565f;
+}
+
+/* ------------------------------------------------------------------ *
+ * Course results table (SPEC 4)
+ *
+ * table-layout: fixed + explicit per-column widths means injecting a badge
+ * can NEVER reflow the columns. The instructor column also carries an
+ * explicit min-width (SPEC 4) sized to hold the longest name plus the
+ * widest badge without the table jumping mid-GIF. Rows carry a minimum
+ * height so a taller instructor cell cannot shift rows vertically either.
+ * ------------------------------------------------------------------ */
+
+#yes-course-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 1px solid #cfcdc9;
+  font-size: 12px;
+}
+
+#yes-course-table thead th {
+  padding: 6px 8px;
+  background: #edecea;
+  border-bottom: 1px solid #b9b6b1;
+  border-right: 1px solid #ddd;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4a4640;
+  white-space: nowrap;
+}
+
+#yes-course-table thead th:last-child {
+  border-right: none;
+}
+
+#yes-course-table tbody td {
+  height: 36px;
+  padding: 4px 8px;
+  border-bottom: 1px solid #e6e4e1;
+  border-right: 1px solid #f0efed;
+  vertical-align: middle;
+  color: #2c2a27;
+}
+
+#yes-course-table tbody td:last-child {
+  border-right: none;
+}
+
+#yes-course-table tbody tr:nth-child(even) td {
+  background: #fafaf9;
+}
+
+#yes-course-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Column widths -- sum matches the panel's inner width at 1000px. */
+.col-class     { width: 78px;  }
+.col-section   { width: 60px;  }
+.col-title     { width: 208px; }
+.instructor-cell { width: 356px; min-width: 356px; }
+.col-times     { width: 114px; }
+.col-room      { width: 100px; }
+.col-hours     { width: 50px;  }
+
+.col-class {
+  font-weight: 600;
+  color: #1f4e79;
+  white-space: nowrap;
+}
+
+.col-section,
+.col-hours {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-title {
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+.col-times {
+  white-space: nowrap;
+  color: #4a4640;
+}
+
+/* The room column wraps rather than clipping: SPEC 8 rev 3 spells c8's room
+ * as "Featheringill room 118", which is ~50px wider than every other room
+ * string and does not fit the 100px column on one line. Wrapping keeps it
+ * fully readable and, crucially, keeps the layout identical between the
+ * badges-off and badges-on states. See the note in the final report. */
+.col-room {
+  color: #4a4640;
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+td.instructor-cell {
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.instructor-name {
+  color: #2c2a27;
+}
+
+/* Behaviour caption (rev 3). Deliberately styled apart from #demo-disclaimer
+ * so it does not dilute the fabricated-data notice: this one is a fidelity
+ * footnote, not a provenance warning. */
+.yes-note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #6d6862;
+}
+
+.yes-foot {
+  margin: 5px 0 0;
+  font-size: 11px;
+  color: #8a857e;
+}
+
+/* ------------------------------------------------------------------ *
+ * Injected RMP badge (SPEC 5 / 5.1)
+ *
+ * The block below is lifted verbatim from src/content/badge.ts. Do not
+ * redesign it -- the whole point of the demo is that it looks like the
+ * real extension.
+ * ------------------------------------------------------------------ */
+
+.rmp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 1px solid transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rmp-high { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+.rmp-mid  { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.rmp-low  { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+/* SPEC 5.2 -- "No RMP", the honest lookup-miss state. */
+.rmp-none { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+
+/* De-emphasised so the rating number reads first at GIF resolution. */
+.rmp-sep,
+.rmp-rating-max {
+  opacity: 0.55;
+}
+
+.rmp-star {
+  font-size: 10px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Entrance / exit animation (SPEC 7)
+ *
+ * .rmp-anim  -- arms the transition (demo.js sets the per-row stagger
+ *               delay inline).
+ * .rmp-enter -- the "hidden" end of the transition. demo.js appends
+ *               badges with both classes, forces a reflow, then drops
+ *               .rmp-enter so the badges fade + slide in; removal runs
+ *               the same transition in reverse.
+ *
+ * Timing lives in demo.js so that a single constant governs both the
+ * transition duration and the completion accounting.
+ * ------------------------------------------------------------------ */
+
+.rmp-badge.rmp-anim {
+  transition:
+    opacity 300ms ease,
+    transform 300ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.rmp-badge.rmp-enter {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Reduced motion: no movement. demo.js detects this too and still cycles
+ * demoState through animating -> injected so the recorder logic is
+ * unchanged (SPEC 7). */
+@media (prefers-reduced-motion: reduce) {
+  .rmp-badge.rmp-anim {
+    transition: none;
+    will-change: auto;
+  }
+  .rmp-badge.rmp-enter {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -5,11 +5,15 @@
   "scripts": {
     "build": "vite build --config vite.config.content.ts && vite build --config vite.config.sw.ts",
     "dev": "concurrently \"vite build --watch --config vite.config.content.ts\" \"vite build --watch --config vite.config.sw.ts\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "demo:gif": "node scripts/record-demo.mjs",
+    "demo:serve": "node scripts/record-demo.mjs --serve-only"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.268",
     "concurrently": "^8.2.2",
+    "ffmpeg-static": "^5.2.0",
+    "playwright": "^1.48.0",
     "typescript": "^5.4.5",
     "vite": "^5.2.11"
   }

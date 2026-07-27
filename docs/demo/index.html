@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  docs/demo/index.html
+
+  Static mock of a Vanderbilt YES course-search results page, used to
+  demonstrate the Vandy RMP Integration browser extension without installing
+  it or logging in anywhere. See SPEC.md sections 2-9.
+
+  NOTE (SPEC 2.1): GitHub Pages runs Jekyll on this repo (so that docs/index.md
+  still renders). This file therefore must carry NO front matter and must not
+  contain Liquid syntax. Plain HTML passes through untouched.
+
+  Everything here is self-contained: no frameworks, no CDN links, no web fonts,
+  no network requests of any kind.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Demo — Vandy RMP Integration (static mock)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-extension="off" data-demo-state="plain">
+
+<div id="demo-root">
+
+  <header class="yes-masthead">
+    <div class="yes-brand">
+      <span class="yes-brand-mark" aria-hidden="true">V</span>
+      <span class="yes-brand-name">YES</span>
+      <span class="yes-brand-sub">Your Enrollment Services</span>
+    </div>
+    <div class="yes-session">
+      <span class="yes-term">Fall 2026</span>
+      <span class="yes-sep" aria-hidden="true">|</span>
+      <span class="yes-user">demo.student</span>
+    </div>
+  </header>
+
+  <nav class="yes-tabs" aria-label="Mock navigation (non-functional)">
+    <span class="yes-tab">Student Registration</span>
+    <span class="yes-tab yes-tab-active" aria-current="page">Class Search</span>
+    <span class="yes-tab">Schedule</span>
+    <span class="yes-tab">Academic Record</span>
+    <span class="yes-tab">Enrollment Dates</span>
+  </nav>
+
+  <main class="yes-panel">
+
+    <p id="demo-disclaimer" role="note">
+      <strong>Demo only.</strong> This page is a static mock of the Vanderbilt YES
+      course-search view. Instructor names are fictional and all Rate My Professors
+      figures shown are fabricated for demonstration. It does not reflect real people
+      or real RMP data.
+    </p>
+
+    <div class="yes-panel-head">
+      <h1 class="yes-panel-title">Class Search Results</h1>
+      <p class="yes-panel-meta">Term: Fall 2026 &nbsp;&middot;&nbsp; Career: Undergraduate &nbsp;&middot;&nbsp; 8 classes found</p>
+    </div>
+
+    <div class="yes-toolbar">
+      <span class="yes-toolbar-label">Extension preview</span>
+      <button id="demo-toggle" type="button" aria-pressed="false">Simulate extension</button>
+      <span class="yes-toolbar-note">Injects simulated RMP badges beside each instructor.</span>
+    </div>
+
+    <table id="yes-course-table">
+      <caption class="visually-hidden">Mock Vanderbilt YES class search results with simulated Rate My Professors badges</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="col-class">Class</th>
+          <th scope="col" class="col-section">Section</th>
+          <th scope="col" class="col-title">Title</th>
+          <th scope="col" class="instructor-cell">Instructor</th>
+          <th scope="col" class="col-times">Days/Times</th>
+          <th scope="col" class="col-room">Room</th>
+          <th scope="col" class="col-hours">Hours</th>
+        </tr>
+      </thead>
+      <tbody id="yes-course-body">
+        <!-- rows are rendered by demo.js from SEED_COURSES -->
+      </tbody>
+    </table>
+
+    <p class="yes-note" id="demo-badge-note">In the actual extension the inline badge shows the star rating; difficulty, rating count, and &ldquo;would take again&rdquo; appear in a tooltip on hover.</p>
+
+    <p class="yes-foot">Showing 1&ndash;8 of 8 results. &nbsp;&middot;&nbsp; Mock interface &mdash; no data is sent or received.</p>
+
+  </main>
+
+</div>
+
+<script src="seed-data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
