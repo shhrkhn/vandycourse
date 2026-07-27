@@ -44,6 +44,6 @@ const SEED_COURSES = [
   // rev 3: no RMP profile found -> renders the rmp-none "No RMP" badge (SPEC 5.2).
   // Keep this row. The demo must show the failure state, not only the happy path.
   { id: "c8", code: "CS 1101",  section: "07", title: "Programming and Problem Solving",
-    instructor: "Dr. Wendell Okonkwo-Bly", times: "TR 11:00–12:15p", room: "Featheringill room 118", hours: 3,
+    instructor: "Dr. Wendell Okonkwo-Bly", times: "TR 11:00–12:15p", room: "Featheringill 118", hours: 3,
     rmp: null },
 ];

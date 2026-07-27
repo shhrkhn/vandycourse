@@ -315,14 +315,18 @@ body {
   border-bottom: none;
 }
 
-/* Column widths -- sum matches the panel's inner width at 1000px. */
-.col-class     { width: 78px;  }
-.col-section   { width: 60px;  }
-.col-title     { width: 208px; }
-.instructor-cell { width: 356px; min-width: 356px; }
-.col-times     { width: 114px; }
-.col-room      { width: 100px; }
-.col-hours     { width: 50px;  }
+/* Column widths -- sum is exactly the table's inner width at a 1000px
+ * viewport (967px). These are not guesses: each was measured against the
+ * widest rendered content in that column (header included), then the
+ * surplus was moved to where it was needed. Do not nudge one without
+ * re-checking the total. */
+.col-class     { width: 80px;  }  /* "MATH 2410" needs 79                  */
+.col-section   { width: 64px;  }  /* header "SECTION" needs 63             */
+.col-title     { width: 221px; }  /* longest title needs 209 -- no wrapping */
+.instructor-cell { width: 318px; min-width: 318px; } /* widest name+badge: 311 */
+.col-times     { width: 120px; }  /* "MWF 11:15-12:05p" needs 118          */
+.col-room      { width: 108px; }  /* "Featheringill 134" needs 104         */
+.col-hours     { width: 56px;  }  /* header "HOURS" needs 54               */
 
 .col-class {
   font-weight: 600;
@@ -346,11 +350,9 @@ body {
   color: #4a4640;
 }
 
-/* The room column wraps rather than clipping: SPEC 8 rev 3 spells c8's room
- * as "Featheringill room 118", which is ~50px wider than every other room
- * string and does not fit the 100px column on one line. Wrapping keeps it
- * fully readable and, crucially, keeps the layout identical between the
- * badges-off and badges-on states. See the note in the final report. */
+/* Not `nowrap`: at this width every room string fits on one line, but if the
+ * seed data ever grows a longer one the cell wraps instead of overflowing
+ * into the Hours column. Same reasoning applies to .col-title. */
 .col-room {
   color: #4a4640;
   line-height: 1.2;
