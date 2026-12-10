@@ -1,91 +1,46 @@
-# Privacy Policy — Vandy RMP Integration
+# Privacy Policy — DoreHelm
 
-**Effective date:** June 15, 2026
+**Effective date:** December 10, 2026
 
-Vandy RMP Integration ("the extension") is a browser extension that displays
-Rate My Professors ratings next to instructor names on Vanderbilt University's
-YES (Your Enrollment Services) class-search pages. This policy explains exactly
-what the extension does and does not do with information.
+DoreHelm is an independent Chrome extension for Vanderbilt University's YES (Your Enrollment Services). It displays professor ratings, helps plan class schedules, customizes the YES interface, and can remind you about enrollment or submit your reviewed choices through YES at the time you choose.
 
-The short version: the extension does not collect, store, or transmit any
-personal information, it has no accounts, no analytics, and no tracking, and it
-sends no data to any server operated by the developer.
+## Information DoreHelm uses
 
-## Information the extension accesses
+- **Professor ratings.** On YES pages that display instructor names, DoreHelm reads the names to find matching public Rate My Professors profiles. It also uses ratings when ranking schedule options in Chart.
+- **Classes and schedule planning.** When you save sections or load your cart, DoreHelm uses the term, course and section identifiers, titles, meeting days and times, instructor names, and other course details needed to build and compare schedules. Depending on the view or action, it may also read cart or enrollment status, seat and waitlist availability, credit totals, enrollment dates, and any registration holds YES displays. Chart evaluates your selected courses and availability on your device.
+- **Reminders and registration.** DoreHelm uses the reminder time you set or, for an Anchor submission, the YES tab and cart, your section choices, the requested time, and the submission status. When you choose to apply a schedule to your cart, enroll immediately, or arm a submission, the extension uses the existing YES sign-in session to carry out that action through YES. Vanderbilt handles eligibility, waitlists, and registration results.
+- **Appearance and saved searches.** DoreHelm uses your layout, colors, saved palettes, optional saved search queries, and Anchor visibility preference to restore your settings.
+- **Calendar export and sharing.** When you export your schedule, DoreHelm requests section meeting details such as dates and locations from YES and creates a calendar file on your device. If you use Share link, DoreHelm copies a link to the YES view to your clipboard. The link omits your schedule and account details.
 
-When you view a class-search page on Vanderbilt YES, the extension reads the
-**instructor names** shown on that page. These names come from Vanderbilt's
-public course listings. The extension uses each name only to look up that
-professor's public ratings.
+DoreHelm uses your existing YES session. It does not request or store your YES password, read authentication cookies, or collect browsing history. It uses no developer-operated account system, analytics, or advertising trackers.
 
-The extension does **not** read, collect, or store:
+## Where information goes
 
-- Your name, email, student ID, login credentials, or any account information
-- Your browsing history or activity on any other website
-- Page content other than the instructor names needed to perform a lookup
-- Any analytics, usage metrics, or device identifiers
+- **Rate My Professors** receives the instructor name and a Vanderbilt school identifier to find a matching public profile. Searches for ratings do not include your YES account details, cart, or schedule. See the [Rate My Professors privacy policy](https://www.ratemyprofessors.com/privacy).
+- **Vanderbilt YES** receives the requests needed for the relevant YES feature, including section-detail requests for calendar export and cart or enrollment actions you initiate or schedule. These requests go directly to Vanderbilt through your browser.
+- **Your device** is where DoreHelm processes schedules, stores settings, and produces calendar downloads. If you import a downloaded file into a calendar service, that service handles the imported data under its own policy.
 
-## How the information is used
+There is no developer-operated server receiving extension data. DoreHelm does not sell user data or use or share it for advertising. DoreHelm's use and transfer of information follows the [Chrome Web Store User Data Policy, including the Limited Use requirements](https://developer.chrome.com/docs/webstore/program-policies/limited-use).
 
-Instructor names are used for one purpose: to query Rate My Professors for that
-professor's public rating, difficulty score, "would take again" percentage, and
-profile link, which the extension then displays on the page.
+## Storage and retention
 
-## Information shared with third parties
+- Public rating lookups are cached in local Chrome extension storage. Entries expire after seven days and are removed when they are next checked.
+- Imported course sections, saved searches, palettes, and preferences stay in local Chrome extension storage. Saved searches and palettes can be deleted from their respective controls. Uninstalling DoreHelm clears its local extension storage.
+- Reminder times stay in local extension storage until the reminder fires or you cancel it. Chart selections and availability are used in the open planner tab.
+- The active or most recent Anchor plan, including its cart snapshot, choices, timing, and result, is held in Chrome extension session storage until it is replaced or the extension session ends. Cancelling an armed plan stops the submission and records that it was cancelled.
+- Downloaded calendar files are managed by you on your device. Uninstalling the extension does not remove prior downloads or copies you imported elsewhere.
 
-To retrieve ratings, the extension sends the instructor's name to
-**Rate My Professors** (ratemyprofessors.com), a third-party service. This is
-the only outbound network request the extension makes. Rate My Professors'
-handling of that request is governed by its own privacy policy, available at
-https://www.ratemyprofessors.com/.
+## Chrome permissions
 
-The extension does not share information with any other third party. The
-developer does not operate any server that receives your data, and **no data is
-ever sold or transferred for advertising or any other purpose.**
+- **Storage** keeps cached public ratings, saved sections and searches, preferences, reminder times, and the current Anchor plan.
+- **Alarms** trigger reminders and the preparation, submission, and timeout steps for enrollment you schedule.
+- **Notifications** show enrollment reminders and status or results from Anchor. Selecting an enrollment reminder opens YES.
+- **Power** asks Chrome to prevent idle sleep while an Anchor submission is armed. The keep-awake request is released when the operation finishes or is cancelled.
+- **Vanderbilt YES host access** delivers the YES interface, reads the registration and course information needed by its features, and performs the cart actions you choose through YES.
+- **Rate My Professors host access** retrieves matching public professor ratings for Starboard and Chart.
 
-## Data storage and retention
+## Changes and contact
 
-To avoid repeated lookups, the extension caches the ratings it retrieves in your
-browser's local storage (`chrome.storage.local`). This cache:
+Updates to this policy will appear at this URL with a revised effective date. For privacy questions, email [khanshaheer20008@gmail.com](mailto:khanshaheer20008@gmail.com) or contact the developer through the [DoreHelm GitHub repository](https://github.com/shhrkhn/dorehelm).
 
-- Stays entirely on your own device and is never transmitted anywhere
-- Contains only publicly available professor ratings, not personal information
-- Expires automatically after 7 days
-
-## Your choices
-
-You can clear all cached data at any time by removing the extension's storage in
-your browser's settings, or simply by uninstalling the extension. Uninstalling
-the extension removes all locally stored data.
-
-## Permissions
-
-The extension requests only the permissions it needs to function:
-
-- **Storage** — to cache professor ratings locally so they don't have to be
-  fetched repeatedly.
-- **Access to ratemyprofessors.com** — to fetch professor ratings.
-- **Access to more.app.vanderbilt.edu** — to read instructor names on YES pages
-  and display ratings beside them.
-
-## Children's privacy
-
-The extension is intended for university students and the general public. It
-does not knowingly collect personal information from anyone, including children.
-
-## Changes to this policy
-
-If this policy changes, the updated version will be posted at this same location
-with a revised effective date.
-
-## Contact
-
-Questions about this policy can be sent to **khanshaheer20008@gmail.com**, or filed as
-an issue on the project's GitHub repository.
-
-## Disclaimer
-
-Vandy RMP Integration is an independent, unofficial tool. It is not affiliated
-with, endorsed by, or sponsored by Vanderbilt University or Rate My Professors.
-"Rate My Professors" and "Vanderbilt" are the property of their respective
-owners.
+DoreHelm is independently developed and is unaffiliated with Vanderbilt University and Rate My Professors.
