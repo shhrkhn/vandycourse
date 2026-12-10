@@ -21,7 +21,7 @@ export function observeResults(
   const observer = new MutationObserver(fire);
 
   const attach = () => {
-    const root = document.querySelector(containerSelector) ?? document.body;
+    const root = document.querySelector(containerSelector)?.parentElement ?? document.body;
     observer.observe(root, { childList: true, subtree: true });
   };
 

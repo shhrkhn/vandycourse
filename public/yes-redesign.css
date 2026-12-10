@@ -1,0 +1,2852 @@
+@media screen {
+  html[data-dore-look="redesign"] {
+    --dore-paper: #f7f5f0;
+    --dore-card: #fff;
+    --dore-well: #fbfaf7;
+    --dore-tint: #f1eee6;
+    --dore-ink: #16150f;
+    --dore-muted: #5e5a50;
+    --dore-line: #e4e0d6;
+    --dore-control: #dcd7ca;
+    --dore-gold: #cfae70;
+    --dore-link-ink: #7a5c1e;
+    --dore-open: #1f5f8b;
+    --dore-wait: #8a4b0f;
+    --dore-wait-fill: #c8781e;
+    --dore-warn-bg: #fbebd9;
+    --dore-warn-text: #5c3208;
+    --dore-headings: "Space Grotesk", system-ui, sans-serif;
+    --dore-body: Inter, system-ui, sans-serif;
+    --dore-gutter: clamp(16px, 2.25vw, 32px);
+    --dore-canvas: var(--dore-paper);
+    --dore-surface: var(--dore-card);
+    --dore-alternate: var(--dore-well);
+    --dore-text: var(--dore-ink);
+    --dore-rule: var(--dore-line);
+    --dore-heading: var(--dore-tint);
+    --dore-heading-text: var(--dore-ink);
+    --dore-link: var(--dore-link-ink);
+  }
+
+  html[data-dore-look="redesign"][data-dore-palette="navy"] {
+    --dore-paper: #edf2f7;
+    --dore-well: #f4f8fb;
+    --dore-tint: #e5eef6;
+    --dore-ink: #152b49;
+    --dore-muted: #465b70;
+    --dore-line: #cedbe5;
+    --dore-control: #c5d4df;
+  }
+
+  html[data-dore-look="redesign"][data-dore-palette="harbor"] {
+    --dore-paper: #edf5f1;
+    --dore-card: #fcfffd;
+    --dore-well: #f3f9f6;
+    --dore-tint: #e1efe8;
+    --dore-ink: #18372f;
+    --dore-muted: #3d5c52;
+    --dore-line: #c9dfd3;
+    --dore-control: #bbd7c9;
+  }
+
+  html[data-dore-look="redesign"][data-dore-palette="midnight"] {
+    --dore-paper: #101d30;
+    --dore-card: #182a40;
+    --dore-well: #142439;
+    --dore-tint: #213851;
+    --dore-ink: #e8f1f9;
+    --dore-muted: #b4c5d5;
+    --dore-line: #38516c;
+    --dore-control: #52708c;
+    --dore-link-ink: #f3d391;
+    --dore-open: #a7d4f8;
+    --dore-wait: #ffcf93;
+    --dore-warn-bg: #3c2c20;
+    --dore-warn-text: #ffe0b8;
+  }
+
+  html[data-dore-look="redesign"] body {
+    box-sizing: border-box;
+    width: auto;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0;
+    font: 400 14px/1.5 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] #contentWrapper {
+    padding-inline: var(--dore-gutter);
+  }
+
+  html[data-dore-look="redesign"][data-dore-palette] #subheader,
+  html[data-dore-look="redesign"][data-dore-palette] #subheader #menuBar {
+    background: var(--dore-nav, #16150f);
+    border: 0;
+    border-radius: 0;
+  }
+
+  html[data-dore-look="redesign"][data-dore-palette] #subheader .menuBarContainer {
+    padding: 0 var(--dore-gutter);
+  }
+
+  html[data-dore-look="redesign"][data-dore-palette] #subheader #menuBar {
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  html[data-dore-look="redesign"][data-dore-palette] #subheader #menuBar > .bd > ul {
+    flex-wrap: wrap;
+  }
+
+  html[data-dore-look="redesign"][data-dore-palette] #subheader #menuBar > .bd > ul > li,
+  html[data-dore-look="redesign"][data-dore-palette] #subheader #menuBar > .bd > ul > li ~ li {
+    padding: 0;
+    border: 0;
+  }
+
+  html[data-dore-look="redesign"][data-dore-palette] #subheader #menuBar > .bd > ul > li > a {
+    min-block-size: 54px;
+    padding-inline: 10px;
+    border: 0;
+    border-block-end: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--dore-nav-muted, #c9c5ba);
+    text-decoration: none;
+    font: 500 14px/1.25 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"][data-dore-palette] #subheader #menuBar > .bd > ul > li > a:is(:hover, [aria-current="page"]) {
+    border-block-end-color: var(--dore-nav-accent, var(--dore-gold));
+    background: transparent;
+    color: var(--dore-nav-ink, #fff);
+  }
+
+  html[data-dore-look="redesign"][data-dore-palette] #subheader #menuBar > .bd > ul > .dore-redesign-brand > a {
+    gap: 8px;
+    padding-inline-start: 0;
+    padding-inline-end: 18px;
+    color: var(--dore-nav-ink, #fff);
+    font: 700 20px var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-wordmark span {
+    color: var(--dore-nav-accent, var(--dore-gold));
+    font: 700 13px var(--dore-body);
+    letter-spacing: .08em;
+  }
+
+  html[data-dore-look="redesign"]:has(.dore-redesign-brand) #header #logo {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] #leftContextMenu,
+  html[data-dore-look="redesign"] #mainContextMenu {
+    margin-block: 14px 8px;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #mainContextMenu:has(> #searchClassesContextMenuItem) {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    padding: 0;
+    border: 1px solid var(--dore-line);
+    border-radius: 14px;
+    background: var(--dore-card) !important;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #mainContextMenu:has(> #searchClassesContextMenuItem) > :where(.contextMenuItem:not(#waitlistedClassesContextMenuItem)) {
+    position: relative;
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-inline-size: clamp(58px, 8vw, 92px);
+    margin: 0;
+    padding: 8px clamp(8px, 1.1vw, 14px) 4px;
+    border: 0;
+    border-radius: 0;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #mainContextMenu > #searchClassesContextMenuItem {
+    border-start-start-radius: 13px;
+    border-end-start-radius: 13px;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #mainContextMenu > #appointmentsContextMenuItem,
+  html[data-dore-theme][data-dore-look="redesign"]:is(
+    :not(:has(#mainContextMenu > #appointmentsContextMenuItem)),
+    :has([data-kind="enrolled"] .dore-signed-date-trigger)
+  ) :is(#mainContextMenu > #enrolledClassesContextMenuItem, #waitlistedClassesContextMenuItem) {
+    border-start-end-radius: 13px;
+    border-end-end-radius: 13px;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #mainContextMenu > .contextMenuItem ~ .contextMenuItem:not(#waitlistedClassesContextMenuItem)::before {
+    position: absolute;
+    inset-block: 8px;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    background: var(--dore-line);
+    pointer-events: none;
+    content: "";
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"]:not(:has([data-dore-expanded-slide] :is(#StudentCartList_div, #enrolledCheckBox)))
+    #mainContextMenu #searchClassesContextMenuItem,
+  html[data-dore-theme][data-dore-look="redesign"]:has([data-dore-expanded-slide] #StudentCartList_div)
+    #mainContextMenu #savedClassesContextMenuItem,
+  html[data-dore-theme][data-dore-look="redesign"]:has([data-dore-expanded-slide] #enrolledCheckBox)
+    :is(#mainContextMenu #enrolledClassesContextMenuItem, #waitlistedClassesContextMenuItem) {
+    background: var(--dore-tint) !important;
+    box-shadow: inset 0 0 0 1px var(--dore-line);
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #waitlistedClassesContextMenuItem {
+    z-index: 1;
+    padding: 8px clamp(8px, 1.1vw, 14px) 4px;
+    border: 0;
+    background: var(--dore-card) !important;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #waitlistedClassesContextMenuItem:is(:hover, :focus-within) {
+    background: var(--dore-tint) !important;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"]
+    :is(#mainContextMenu, #waitlistedClassesContextMenuItem) .contextItemHeader {
+    padding: 0;
+    border: 0;
+    color: var(--dore-ink) !important;
+    font: 650 13px/1.3 var(--dore-body);
+    text-align: start;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"]
+    :is(#mainContextMenu, #waitlistedClassesContextMenuItem) .contextItemBody {
+    padding: 3px 0 0;
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"]
+    :is(#mainContextMenu, #waitlistedClassesContextMenuItem) :is(#savedHours, #enrolledHours, #waitingHours) {
+    margin: 0;
+    color: var(--dore-ink) !important;
+    font: 700 19px/1.2 var(--dore-body);
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"]
+    :is(#mainContextMenu, #waitlistedClassesContextMenuItem) .units {
+    margin-inline-start: 2px;
+    color: var(--dore-muted) !important;
+    font: 500 12px/1.2 var(--dore-body);
+    text-transform: lowercase;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #searchClassesContextMenuItem .contextItemBody::before {
+    left: 9px;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #searchClassesContextMenuItem .contextItemBody::after {
+    left: 9px;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] :is(#waitlistedHoursIndicator, #enrolledHoursIndicator) {
+    box-sizing: border-box;
+    width: 100%;
+    margin-inline: 0;
+    height: 14px;
+    padding: 4px 0 0;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] :is(#waitlistedHoursIndicator, #enrolledHoursIndicator)::before {
+    width: 28px;
+    margin-inline: 0;
+    background: var(--dore-gold);
+  }
+
+  html[data-dore-look="redesign"] #termSessionMenu {
+    padding: 0;
+    border: 0;
+    background: transparent !important;
+  }
+
+  html[data-dore-look="redesign"] #termSessionMenu :is(#selectedTerm, #selectedSession) {
+    min-block-size: 42px;
+    min-inline-size: 122px;
+    white-space: nowrap;
+    padding: 7px 9px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    font: 600 13px var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] h1:has(+ .dore-redesign-title),
+  html[data-dore-look="redesign"] #carousel li:has(.dore-redesign-title) .carouselPanelHeader > h1:not(.dore-redesign-title),
+  html[data-dore-look="redesign"] .carouselPanelHeader:has(.dore-redesign-title) > h1:not(.dore-redesign-title) {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] #content .dore-redesign-title {
+    clear: both;
+    margin: 0;
+    padding-block: 18px 14px;
+    color: var(--dore-ink);
+    font: 700 clamp(26px, 3vw, 34px)/1.1 var(--dore-headings);
+    letter-spacing: -.02em;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #carousel .carouselPanelHeader:has(#searchClassInput) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    height: auto;
+    gap: 8px 12px;
+  }
+
+  html[data-dore-look="redesign"] #carousel .carouselPanelHeader:has(#searchClassInput)
+    > :is(#searchClassInput, .dore-redesign-shortcuts, .dore-redesign-mobile) {
+    flex: 0 0 100%;
+  }
+
+  @media (min-width: 761px) {
+    /* Keep the original YES slide offsets while expanding the active panel. */
+    html[data-dore-look="redesign"] #carousel[data-dore-wide-view] {
+      container-type: inline-size;
+      width: 100% !important;
+      max-width: 100%;
+    }
+
+    html[data-dore-look="redesign"] #carousel[data-dore-wide-view] .yui-carousel-content {
+      width: 100% !important;
+      height: auto !important;
+    }
+
+    html[data-dore-look="redesign"] #carousel[data-dore-wide-view] .yui-carousel-element {
+      height: auto !important;
+    }
+
+    html[data-dore-look="redesign"] #carousel[data-dore-wide-view] .yui-carousel-element > li[data-dore-expanded-slide] {
+      position: relative !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+    html[data-dore-look="redesign"] #carousel[data-dore-wide-view] .yui-carousel-element > li:not([data-dore-expanded-slide]) {
+      visibility: hidden;
+    }
+
+    html[data-dore-look="redesign"] #carousel[data-dore-wide-view] .yui-carousel-element > li[data-dore-expanded-slide]
+      :is(.carouselPanelHeader, .carouselPanelBody) {
+      box-sizing: border-box;
+      width: calc(100cqi - 8px);
+      max-width: none;
+    }
+  }
+
+  html[data-dore-look="redesign"] #searchClassInput {
+    position: relative;
+    display: block;
+    width: min(100%, calc(100vw - 2 * var(--dore-gutter)));
+    margin: 0;
+  }
+
+  html[data-dore-look="redesign"] #searchClassInput :is(tbody, td) { display: contents; }
+  html[data-dore-look="redesign"] #searchClassInput td:first-child { display: none; }
+
+  html[data-dore-look="redesign"] #searchClassInput tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsInput {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 56px;
+    padding: 12px 14px 12px 40px;
+    border: 2px solid var(--dore-ink);
+    border-radius: 12px;
+    background: var(--dore-card);
+    color: var(--dore-ink) !important;
+    font: 500 17px var(--dore-body) !important;
+  }
+
+  html[data-dore-look="redesign"] #searchClassInput::before,
+  html[data-dore-look="redesign"] #searchClassInput::after {
+    content: "";
+    position: absolute;
+    top: 21px;
+    left: 14px;
+    box-sizing: border-box;
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--dore-muted);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  html[data-dore-look="redesign"] #searchClassInput::after {
+    top: 32px;
+    left: 25px;
+    width: 6px;
+    height: 2px;
+    border: 0;
+    border-radius: 1px;
+    background: var(--dore-muted);
+    transform-origin: 0 50%;
+    transform: rotate(45deg);
+  }
+
+  html[data-dore-look="redesign"] #searchClassInput :is(.yui-button, .first-child) {
+    display: block;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  html[data-dore-look="redesign"] #searchClassInput :is(button#searchClassesButton, #searchClassesButton-button) {
+    display: block;
+    min-height: 56px;
+    padding-inline: 22px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--dore-gold);
+    color: var(--dore-accent-ink, #16150f);
+    font: 700 14px var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] #searchClassInput #advancedSearchLink {
+    display: inline-grid;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: 10px;
+    font: 600 13px var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] #advancedSearchContainer {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    margin-block: 14px;
+    padding: 16px;
+    border: 1px solid var(--dore-line);
+    border-radius: 14px;
+  }
+
+  html[data-dore-look="redesign"] #advancedSearchContainer :is(.section, .widesection) {
+    max-width: 100%;
+  }
+
+  html[data-dore-look="redesign"] .rmp-planner-toolbar button {
+    min-height: 36px;
+    padding-inline: 10px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    background: var(--dore-card);
+    color: var(--dore-ink);
+    font: 600 13px var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-shortcuts,
+  html[data-dore-look="redesign"] .dore-redesign-columns {
+    clear: both;
+    width: min(100%, calc(100vw - 2 * var(--dore-gutter) - 5px));
+    box-sizing: border-box;
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-shortcuts {
+    display: flex;
+    gap: 8px;
+    padding-block: 12px;
+    overflow-x: auto;
+  }
+
+  html[data-dore-look="redesign"] :is(.dore-redesign-columns, .dore-redesign-shortcuts, .dore-redesign-mobile, .dore-redesign-sheet) button {
+    box-sizing: border-box;
+    min-height: 36px;
+    padding-inline: 10px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    background: var(--dore-card);
+    color: var(--dore-ink);
+    font: 600 13px var(--dore-body);
+    cursor: pointer;
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-shortcuts .dore-mobile-filters {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-shortcuts button {
+    min-height: 32px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-columns {
+    display: grid;
+    grid-template-columns: minmax(155px, 1fr) minmax(0, 3fr) minmax(205px, 1.25fr);
+    align-items: start;
+    gap: clamp(12px, 1.6vw, 28px);
+    padding-block: 14px 28px;
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-panel {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: clamp(12px, 1.15vw, 20px);
+    border: 1px solid var(--dore-line);
+    border-radius: 14px;
+    background: var(--dore-card);
+    color: var(--dore-ink);
+  }
+
+  html[data-dore-look="redesign"] :is(.dore-redesign-columns, .dore-redesign-sheet) h2 {
+    margin: 0;
+    color: var(--dore-ink);
+    font: 600 18px/1.2 var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-muted {
+    margin: 4px 0 10px;
+    color: var(--dore-muted);
+    font-size: 12px;
+  }
+
+  html[data-dore-look="redesign"] .dore-filter-panel header,
+  html[data-dore-look="redesign"] .dore-results-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  html[data-dore-look="redesign"] .dore-results-heading {
+    justify-content: start;
+    margin-block-end: 14px;
+  }
+
+  html[data-dore-look="redesign"] .dore-results-heading > div:first-child { margin-inline-end: auto; }
+
+  html[data-dore-look="redesign"] .dore-results-view {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--dore-tint);
+  }
+
+  html[data-dore-look="redesign"] .dore-results-view button {
+    min-height: 32px;
+    border: 0;
+    background: transparent;
+  }
+
+  html[data-dore-look="redesign"] .dore-results-view button[aria-pressed="true"] {
+    background: var(--dore-card);
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-columns[data-dore-week-view] {
+    grid-template-columns: minmax(155px, 1fr) minmax(0, 4.25fr);
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-columns[data-dore-week-view] > .dore-week-rail {
+    grid-column: 2;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults[data-dore-results-week] {
+    display: none !important;
+  }
+
+  html[data-dore-look="redesign"] .dore-week-rail {
+    display: grid;
+    min-width: 0;
+    gap: 14px;
+  }
+
+  html[data-dore-look="redesign"] .dore-saved-searches .dore-week-list {
+    margin-block: 8px;
+  }
+
+  html[data-dore-look="redesign"] .dore-saved-searches .dore-week-list button {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    color: var(--dore-link-ink);
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] .dore-saved-searches button:disabled {
+    opacity: .6;
+    cursor: default;
+  }
+
+  html[data-dore-look="redesign"] .dore-results-heading select {
+    max-width: 100%;
+    min-height: 36px;
+    padding: 5px 8px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    font: 500 13px var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] .dore-filter-panel header button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dore-link-ink);
+  }
+
+  html[data-dore-look="redesign"] .dore-filter-panel fieldset {
+    min-width: 0;
+    margin: 16px 0;
+    padding: 0;
+    border: 0;
+  }
+
+  html[data-dore-look="redesign"] .dore-filter-panel legend {
+    margin-bottom: 6px;
+    padding: 0;
+    color: var(--dore-muted) !important;
+    font: 700 11px var(--dore-body);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+
+  html[data-dore-look="redesign"] .dore-status-option {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 7px;
+    min-block-size: 34px;
+    cursor: pointer;
+  }
+
+  html[data-dore-look="redesign"] .dore-status-option input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--dore-ink);
+  }
+
+  html[data-dore-look="redesign"] .dore-status-option small { color: var(--dore-muted); }
+
+  html[data-dore-look="redesign"] .dore-filter-panel select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    min-width: 0;
+    padding-inline: 5px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    background: var(--dore-card);
+    color: var(--dore-ink);
+    font: 500 12px var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] .dore-time-range {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 5px;
+  }
+
+  html[data-dore-look="redesign"] .dore-filter-days {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  html[data-dore-look="redesign"] .dore-filter-days button { padding: 0; }
+
+  html[data-dore-look="redesign"] .dore-filter-days button[aria-pressed="true"],
+  html[data-dore-look="redesign"] .dore-redesign-shortcuts button[aria-pressed="true"] {
+    background: var(--dore-ink);
+    color: var(--dore-card);
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-results {
+    container: dore-search / inline-size;
+    min-width: 0;
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-results #searchClassSectionsResults {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
+    text-align: start;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults table.classTable {
+    display: block;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    margin: 0 0 16px;
+    background: var(--dore-card) !important;
+    border: 1px solid var(--dore-line);
+    border-radius: 14px;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults table.classTable > tbody { display: block; }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults table.classTable tr:not(.classRow) { display: block; }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults table.classTable tr:not(.classRow) > td {
+    display: block;
+    padding: 9px 12px;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults table.classTable tr.classTableShim { display: none; }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults table.classTable :is(td.classHeader, .classHeaderRounded) {
+    padding: 0;
+    border: 0;
+    background: var(--dore-card) !important;
+    color: var(--dore-ink) !important;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classHeader .classHeaderRounded {
+    padding: 16px 16px 12px;
+    border-radius: 14px 14px 0 0;
+    font: 600 19px/1.25 var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classHeader b.niftycorners { display: none; }
+
+  html[data-dore-look="redesign"] :is(#searchClassSectionsResults, [data-dore-registration-list]) .classHeader .classAbbreviation {
+    display: inline-block;
+    margin-inline-end: 8px;
+    color: var(--dore-link-ink) !important;
+    font: 700 13px var(--dore-body);
+    letter-spacing: .04em;
+  }
+
+  html[data-dore-look="redesign"] :is(#searchClassSectionsResults, [data-dore-registration-list]) .classHeader .classDescription {
+    color: var(--dore-ink);
+    font: 600 19px/1.25 var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] :is(#searchClassSectionsResults, [data-dore-registration-list]) .classHeader:has(.dore-card-details) {
+    position: relative;
+    padding-inline-end: 104px;
+  }
+
+  html[data-dore-look="redesign"] :is(#searchClassSectionsResults, [data-dore-registration-list]) .dore-card-details {
+    position: absolute;
+    inset: 12px 12px auto auto;
+    min-height: 32px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--dore-link-ink);
+    font: 600 12px var(--dore-body);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  html[data-dore-look="redesign"] :is(#searchClassSectionsResults, [data-dore-registration-list]) .dore-card-description {
+    margin: 6px 0 0;
+    color: var(--dore-muted);
+    font: 400 13px/1.45 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] :is(#searchClassSectionsResults, [data-dore-registration-list]) .dore-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 9px;
+    font: 550 11px/1.3 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] :is(#searchClassSectionsResults, [data-dore-registration-list]) .dore-card-tags span {
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: var(--dore-tint);
+    color: var(--dore-ink) !important;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults table.classTable {
+    --dore-card-columns: minmax(44px, .55fr) minmax(0, 1.55fr) minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(48px, .65fr);
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults table.classTable tr.dore-card-columns,
+  html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow:has(.classMeetingTimes) {
+    display: grid;
+    grid-template-columns: var(--dore-card-columns);
+    align-items: start;
+    gap: 3px 10px;
+    padding: 9px 12px;
+    border-top: 1px solid var(--dore-line);
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults table.classTable tr.dore-card-columns {
+    background: var(--dore-well);
+  }
+
+  html[data-dore-look="redesign"] :is(#searchClassSectionsResults, [data-dore-registration-list]) tr.dore-card-columns > th {
+    min-width: 0;
+    padding: 0;
+    color: var(--dore-muted);
+    font: 700 10px/1.25 var(--dore-body);
+    letter-spacing: .05em;
+    text-align: start;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] :is(#searchClassSectionsResults, [data-dore-registration-list]) tr.dore-card-columns > th:last-child {
+    text-align: end;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow:has(.classMeetingTimes) {
+    grid-template-areas: "section time instructor seats actions" "format days instructor seats actions" "hours room instructor seats actions";
+    background: var(--dore-card);
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow:has(.dore-card-meeting) {
+    grid-template-areas: "section time instructor seats actions" "section room instructor seats actions" "format room instructor seats actions" "hours room instructor seats actions";
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow:has(.classMeetingTimes) > td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent !important;
+    color: var(--dore-ink) !important;
+    font: 500 13px/1.35 var(--dore-body);
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow:has(.dore-card-meeting) > :is(.classMeetingTimes, .classMeetingDays) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow > .dore-card-meeting {
+    grid-area: time;
+    font-weight: 650;
+    white-space: pre-line !important;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classSection {
+    grid-area: section;
+    font-weight: 650;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults [data-dore-section-number]::after,
+  html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow .classBuilding {
+    color: var(--dore-muted) !important;
+    font: 400 12px/1.35 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults [data-dore-section-number]::after { content: attr(data-dore-section-number); display: block; }
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classType { grid-area: format; }
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classMeetingTimes { grid-area: time; }
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classMeetingDays { grid-area: days; }
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classHours { grid-area: hours; }
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classBuilding { grid-area: room; }
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classInstructor { grid-area: instructor; }
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classAvailability { grid-area: seats; }
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classActions {
+    grid-area: actions;
+    justify-self: end;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults [data-dore-common-hours] .classHours,
+  html[data-dore-look="redesign"] #searchClassSectionsResults [data-dore-common-type] .classType {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classInstructor .rmp-badge:not(.rmp-none) {
+    display: table;
+    margin: 3px 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dore-muted);
+    font: 500 12px/1.3 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults .classInstructor .rmp-badge[data-rating-count]::after {
+    content: " · " attr(data-rating-count);
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #content #searchClassSectionsResults [data-dore-add-action] {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-height: 34px;
+    padding: 5px 8px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    background: var(--dore-card);
+    color: var(--dore-ink) !important;
+    font-size: 0;
+    text-decoration: none;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #content #searchClassSectionsResults [data-dore-add-action="added"] {
+    border-color: var(--dore-ink);
+    background: var(--dore-ink);
+    color: var(--dore-card) !important;
+  }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults [data-dore-add-action] img { display: none; }
+
+  html[data-dore-look="redesign"] #searchClassSectionsResults .dore-card-action-label {
+    font: 650 12px/1.2 var(--dore-body);
+  }
+
+
+  html[data-dore-look="redesign"] [data-dore-registration-list] {
+    color: var(--dore-ink);
+    font-family: var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] #carousel .carouselPanelHeader:has(#enrolledCheckBox),
+  html[data-dore-look="redesign"] #carousel li:has(#StudentCartList_div) .carouselPanelHeader {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto;
+    margin-block-end: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--dore-line);
+    border-radius: 12px;
+    background: var(--dore-card);
+  }
+
+  html[data-dore-look="redesign"] #carousel :is(
+    .carouselPanelHeader:has(#enrolledCheckBox), li:has(#StudentCartList_div) .carouselPanelHeader
+  ) h1 {
+    margin: 0 auto 0 0;
+    padding: 0;
+    font: 700 clamp(21px, 3vw, 28px)/1.15 var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] {
+    --dore-registration-columns: 40px minmax(48px, .6fr) minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(90px, 1.1fr) minmax(70px, .7fr);
+    display: block;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    margin: 0 0 14px;
+    border: 1px solid var(--dore-line);
+    border-spacing: 0;
+    border-radius: 14px;
+    background: var(--dore-card) !important;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] > tbody { display: block; }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] > tbody > tr:not(.classRow, .dore-card-columns) {
+    display: block;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] > tbody > tr.classTableShim { display: none; }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] > tbody > tr:not(.classRow) > td {
+    display: block;
+    box-sizing: border-box;
+    width: 100% !important;
+    background: var(--dore-card) !important;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] .classHeaderRounded {
+    padding: 14px 14px 12px;
+    border-radius: 14px 14px 0 0;
+    background: var(--dore-card) !important;
+    color: var(--dore-ink) !important;
+    font: 600 18px/1.25 var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] .classHeader > .classHeaderRounded b.niftycorners { display: none; }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] > tbody > :is(tr.classRow, tr.dore-card-columns) {
+    display: grid;
+    grid-template-columns: var(--dore-registration-columns);
+    gap: 3px 10px;
+    align-items: start;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border-top: 1px solid var(--dore-line);
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] .dore-card-columns {
+    background: var(--dore-well);
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] .classRow {
+    grid-template-areas: "choice section time instructor status actions" "choice format days instructor status actions" "choice hours room instructor status actions";
+    background: var(--dore-card);
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] .classRow:has([data-dore-meeting-summary]) {
+    grid-template-areas: "choice section time instructor status actions" "choice section room instructor status actions" "choice format room instructor status actions" "choice hours room instructor status actions";
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] .classRow > td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none !important;
+    color: var(--dore-ink) !important;
+    font: 500 13px/1.35 var(--dore-body);
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-cell="choice"] { grid-area: choice; }
+  html[data-dore-look="redesign"] [data-dore-registration-cell="section"] { grid-area: section; }
+  html[data-dore-look="redesign"] [data-dore-registration-cell="time"] { grid-area: time; }
+  html[data-dore-look="redesign"] [data-dore-registration-cell="days"] { grid-area: days; }
+  html[data-dore-look="redesign"] [data-dore-registration-cell="room"] { grid-area: room; }
+  html[data-dore-look="redesign"] [data-dore-registration-cell="instructor"] { grid-area: instructor; }
+  html[data-dore-look="redesign"] [data-dore-registration-cell="hours"] { grid-area: hours; }
+  html[data-dore-look="redesign"] [data-dore-registration-cell="format"] { grid-area: format; }
+  html[data-dore-look="redesign"] [data-dore-registration-cell="status"] { grid-area: status; }
+  html[data-dore-look="redesign"] [data-dore-registration-cell="actions"] { grid-area: actions; justify-self: end; }
+  html[data-dore-look="redesign"] [data-dore-registration-card] .classRow > td:not([data-dore-registration-cell]) {
+    grid-column: 1 / -1;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] [data-dore-meeting-summary] {
+    font-size: 0 !important;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] [data-dore-meeting-summary]::after {
+    content: attr(data-dore-meeting-summary);
+    display: block;
+    white-space: pre-line;
+    font: 650 13px/1.35 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] .classRow:has([data-dore-meeting-summary]) [data-dore-registration-cell="days"],
+  html[data-dore-look="redesign"] [data-dore-registration-card][data-dore-common-hours] .classHours,
+  html[data-dore-look="redesign"] [data-dore-registration-card][data-dore-common-type] .classType {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] :is(.classBuilding, .enrollmentInfo) {
+    color: var(--dore-muted) !important;
+    font-size: 12px;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-card] > tbody > tr:not(.classRow, .dore-card-columns, .classTableShim) > td:not(.classHeader) {
+    padding: 7px 12px;
+    border-top: 1px solid var(--dore-line);
+    border-radius: 0 0 12px 12px;
+    color: var(--dore-muted) !important;
+    font: 400 12px/1.45 var(--dore-body);
+    white-space: normal !important;
+  }
+
+  html[data-dore-look="redesign"] .dore-registration-status {
+    display: inline-block;
+    margin-inline-start: 4px;
+    padding: 3px 6px;
+    border-radius: 6px;
+    background: var(--dore-tint);
+    color: var(--dore-ink);
+    font: 600 12px/1.25 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] .dore-registration-status[data-status="waiting"] {
+    background: var(--dore-warn-bg);
+    color: var(--dore-warn-text);
+  }
+
+  html[data-dore-look="redesign"] .dore-registration-status[data-status="enrolled"] {
+    color: var(--dore-open);
+  }
+
+  html[data-dore-look="redesign"] #content .dore-registration-week {
+    min-height: 36px;
+    padding-inline: 10px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    background: var(--dore-card);
+    color: var(--dore-ink);
+    font: 650 13px var(--dore-body);
+  }
+
+  @media (max-width: 760px) {
+    html[data-dore-look="redesign"] [data-dore-registration-card] > tbody > tr.dore-card-columns { display: none; }
+
+    html[data-dore-look="redesign"] [data-dore-registration-card] > tbody > tr.classRow {
+      grid-template-columns: 36px minmax(36px, .6fr) minmax(0, 1.6fr) auto;
+      grid-template-areas: "choice section time actions" "choice format days actions" "choice hours room room" "instructor instructor status status";
+    }
+
+    html[data-dore-look="redesign"] [data-dore-registration-card] > tbody > tr.classRow:has([data-dore-meeting-summary]) {
+      grid-template-areas: "choice section time actions" "choice section room actions" "choice format room room" "choice hours room room" "instructor instructor status status";
+    }
+  }
+
+
+  html[data-dore-theme][data-dore-look="redesign"] #content :is(#searchClassSectionsResults, [data-dore-registration-list]) a[data-dore-seat] {
+    display: block;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    background: none !important;
+    font-size: 0;
+    white-space: normal;
+  }
+
+  html[data-dore-theme][data-dore-look="redesign"] #content :is(#searchClassSectionsResults, [data-dore-registration-list]) a[data-dore-seat]::before { content: none; }
+  html:not([data-dore-look="redesign"]) :is(.dore-seat-label, .dore-seat-track) { display: none; }
+
+  html[data-dore-look="redesign"] .dore-seat-label {
+    display: block;
+    color: var(--dore-open);
+    font: 650 13px/1.35 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] [data-dore-seat="wait"] .dore-seat-label { color: var(--dore-wait); }
+  html[data-dore-look="redesign"] [data-dore-seat="closed"] .dore-seat-label { color: var(--dore-muted); }
+
+  html[data-dore-look="redesign"] .dore-seat-track {
+    display: block;
+    height: 6px;
+    margin-top: 5px;
+    border-radius: 3px;
+    background: var(--dore-tint);
+  }
+
+  html[data-dore-look="redesign"] .dore-seat-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--dore-open);
+  }
+
+  html[data-dore-look="redesign"] [data-dore-seat="wait"] .dore-seat-track > span { background: var(--dore-wait-fill); }
+  html[data-dore-look="redesign"] [data-dore-seat="closed"] .dore-seat-track > span { background: #8f8a7e; }
+  html[data-dore-look="redesign"] [data-dore-filtered] { display: none !important; }
+  html:not([data-dore-look="redesign"]) [data-dore-card-part] { display: none !important; }
+
+  html[data-dore-look="redesign"] .dore-week-grid {
+    display: grid;
+    grid-template-columns: 30px repeat(var(--dore-week-days), minmax(0, 1fr));
+    gap: 4px;
+    margin: 14px 0;
+  }
+
+  html[data-dore-look="redesign"] .dore-week-column {
+    display: grid;
+    grid-template-rows: 19px 170px;
+    gap: 4px;
+    text-align: center;
+    font-size: 11px;
+  }
+
+  html[data-dore-look="redesign"] .dore-week-clock,
+  html[data-dore-look="redesign"] .dore-week-well {
+    position: relative;
+    min-width: 0;
+  }
+
+  html[data-dore-look="redesign"] .dore-week-clock {
+    margin-top: 23px;
+    color: var(--dore-muted);
+    font-size: 10px;
+  }
+
+  html[data-dore-look="redesign"] .dore-week-clock > span { position: absolute; left: 0; }
+  html[data-dore-look="redesign"] .dore-week-well { border-radius: 6px; background: var(--dore-well); }
+
+  html[data-dore-look="redesign"] .dore-week-block {
+    position: absolute;
+    inset-inline: 0;
+    box-sizing: border-box;
+    min-height: 15px;
+    padding: 1px 2px;
+    overflow: hidden;
+    border: 1px solid #000;
+    border-radius: 4px;
+    background: #16150f;
+    color: #fff;
+    font: 600 10px/1.25 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] .dore-week-block:first-of-type { background: var(--dore-gold); color: var(--dore-accent-ink, #16150f); }
+  html[data-dore-look="redesign"] .dore-week-conflict { outline: 2px solid var(--dore-wait-fill); }
+  html[data-dore-look="redesign"] .dore-week-alert { padding: 8px; border-radius: 8px; background: var(--dore-warn-bg); color: var(--dore-warn-text); }
+
+  html[data-dore-look="redesign"] .dore-week-list {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-week-list li {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 6px;
+    padding-block: 6px;
+    border-top: 1px solid var(--dore-line);
+    font-size: 12px;
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-mobile { display: none; }
+
+  html[data-dore-look="redesign"] .dore-redesign-sheet {
+    box-sizing: border-box;
+    max-width: min(calc(100% - 24px), 540px);
+    max-height: calc(100dvh - 24px);
+    padding: 12px;
+    border: 1px solid var(--dore-line);
+    border-radius: 14px;
+    background: var(--dore-card);
+    color: var(--dore-ink);
+  }
+
+  html[data-dore-look="redesign"] .dore-redesign-sheet::backdrop { background: rgb(22 21 15 / .5); }
+  html[data-dore-look="redesign"] .dore-redesign-sheet > .dore-redesign-panel { margin-top: 8px; }
+
+  html[data-dore-look="redesign"] :is(.dore-redesign-columns, .dore-redesign-shortcuts, .dore-redesign-mobile, .dore-redesign-sheet) :focus-visible {
+    outline: 2px solid var(--dore-ink);
+    outline-offset: 2px;
+  }
+
+  @container dore-search (max-width: 420px) {
+    html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow:has(.classMeetingTimes) {
+      grid-template-columns: minmax(32px, .55fr) minmax(0, 1.5fr) minmax(0, 1fr) auto;
+      grid-template-areas: "section time seats actions" "format days seats actions" "hours room room room" "instructor instructor instructor instructor";
+    }
+
+    html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow:has(.dore-card-meeting) {
+      grid-template-areas: "section time seats actions" "section room seats actions" "format instructor instructor instructor" "hours instructor instructor instructor";
+    }
+
+    html[data-dore-look="redesign"] #searchClassSectionsResults table.classTable tr.dore-card-columns {
+      display: none;
+    }
+  }
+
+
+  @media (max-width: 760px) {
+    html[data-dore-look="redesign"][data-dore-palette] #subheader #menuBar > .bd > ul > li > a { min-block-size: 44px; }
+    html[data-dore-look="redesign"] #contentWrapper { padding-inline: 16px; }
+    html[data-dore-look="redesign"] #termSessionMenu #contextMenu { flex-wrap: nowrap; }
+    html[data-dore-look="redesign"] #termSessionMenu #selectedSession { inline-size: min(160px, 43vw) !important; }
+    html[data-dore-look="redesign"] #termSessionMenu #selectedTerm { inline-size: 122px !important; }
+    html[data-dore-look="redesign"] #carousel { max-width: 100%; }
+    html[data-dore-look="redesign"] #carousel .carouselPanelBody { max-width: calc(100vw - 32px); }
+    html[data-dore-look="redesign"] #searchClassSectionsInput,
+    html[data-dore-look="redesign"] #searchClassInput :is(button#searchClassesButton, #searchClassesButton-button) { min-height: 48px; }
+    html[data-dore-look="redesign"] #searchClassInput tr { grid-template-columns: minmax(0, 1fr) auto; }
+    html[data-dore-look="redesign"] #searchClassInput::before { top: 17px; }
+    html[data-dore-look="redesign"] #searchClassInput::after { top: 28px; }
+    html[data-dore-look="redesign"] #searchClassSectionsInput { padding-inline-end: 12px; }
+    html[data-dore-look="redesign"] #searchClassInput #advancedSearchLink { grid-column: 1 / -1; justify-self: start; }
+    html[data-dore-look="redesign"] .dore-redesign-columns { display: block; }
+    html[data-dore-look="redesign"] .dore-redesign-columns > .dore-filter-panel,
+    html[data-dore-look="redesign"] .dore-redesign-columns:not([data-dore-week-view]) > .dore-week-rail { display: none; }
+    html[data-dore-look="redesign"] .dore-redesign-columns[data-dore-week-view] .dore-redesign-results { padding-bottom: 0; }
+    html[data-dore-look="redesign"] .dore-redesign-columns[data-dore-week-view] .dore-week-rail { padding-bottom: 74px; }
+    html[data-dore-look="redesign"] .dore-redesign-shortcuts .dore-mobile-filters,
+    html[data-dore-look="redesign"] .dore-redesign-mobile:not([hidden]) { display: block; }
+    html[data-dore-look="redesign"]:has(.dore-redesign-mobile:not([hidden])) #dorehelm-enrollment {
+      --dore-anchor-mobile-bottom: 84px;
+    }
+    html[data-dore-look="redesign"] .dore-redesign-results { padding-bottom: 74px; }
+    html[data-dore-look="redesign"] :is(.dore-redesign-shortcuts, .dore-redesign-mobile, .dore-redesign-sheet) button { min-height: 44px; }
+    html[data-dore-look="redesign"] #advancedSearchContainer { max-width: calc(100vw - 32px); }
+    html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow:has(.classMeetingTimes) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      grid-template-areas: "section time actions" "format days actions" "hours room room" "instructor instructor instructor" "seats seats seats";
+      row-gap: 4px;
+    }
+    html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow:has(.dore-card-meeting) {
+      grid-template-areas: "section time actions" "section room actions" "format instructor instructor" "hours seats seats";
+    }
+    html[data-dore-look="redesign"] :is(#searchClassSectionsResults, [data-dore-registration-list]) .classHeader:has(.dore-card-details) {
+      padding-inline-end: 0;
+    }
+    html[data-dore-look="redesign"] :is(#searchClassSectionsResults, [data-dore-registration-list]) .dore-card-details {
+      position: static;
+      display: block;
+      min-height: 44px;
+    }
+    html[data-dore-look="redesign"] #searchClassSectionsResults tr.classRow:has(.classMeetingTimes) > .classAvailability {
+      margin-top: 3px;
+    }
+    html[data-dore-look="redesign"] #mainContextMenu { max-width: calc(100vw - 32px); }
+    html[data-dore-look="redesign"] #mainContextMenu .contextMenuItem { width: auto; min-width: 0; }
+    html[data-dore-look="redesign"] .dore-redesign-shortcuts .dore-mobile-filters {
+      background: var(--dore-ink);
+      color: var(--dore-card);
+    }
+    html[data-dore-look="redesign"] .dore-week-bar {
+      position: fixed;
+      z-index: 4;
+      inset: auto 16px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #16150f;
+      color: #fff;
+      box-shadow: 0 8px 24px rgb(22 21 15 / .25);
+    }
+    html[data-dore-look="redesign"] .dore-week-bar span { display: block; color: #c9c5ba; font-size: 12px; }
+    html[data-dore-look="redesign"] .dore-redesign-mobile .dore-week-bar button { background: var(--dore-gold); color: var(--dore-accent-ink, #16150f); border: 0; }
+  }
+}
+
+@media print {
+  :is(.dore-redesign-brand, .dore-redesign-title, .dore-redesign-shortcuts, .dore-redesign-mobile, .dore-redesign-panel, .dore-results-heading, .dore-redesign-sheet, .dore-seat-label, .dore-seat-track, [data-dore-card-part]) {
+    display: none !important;
+  }
+}
+
+
+@media screen {
+  html[data-dore-look="redesign"] .dore-signed-dashboard {
+    --dore-signed-table: 48px minmax(0, 1.65fr) minmax(0, 1.13fr) minmax(44px, .55fr) minmax(0, 1.05fr) minmax(var(--dore-signed-actions-width, 52px), .63fr);
+    box-sizing: border-box;
+    width: min(100%, calc(100vw - 2 * var(--dore-gutter)));
+    color: var(--dore-ink);
+    font: 400 14px/1.45 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] #carousel[data-dore-wide-view] [data-dore-expanded-slide] .dore-signed-dashboard {
+    width: min(calc(100cqi - 8px), calc(100vw - 2 * var(--dore-gutter)));
+  }
+
+  html[data-dore-look="redesign"] #carousel .dore-has-signed-band {
+    min-height: 32px;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  html[data-dore-look="redesign"] #carousel .dore-has-signed-band > h1 { display: none; }
+
+  html[data-dore-look="redesign"] #carousel .dore-signed-dashboard .carouselPanelBody {
+    width: 100% !important;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-band {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 20px 18px;
+    border-block-end: 1px solid var(--dore-line);
+    background: var(--dore-card);
+  }
+
+  html[data-dore-look="redesign"] #content .dore-signed-band h1 {
+    margin: 5px 0 0;
+    padding: 0;
+    color: var(--dore-ink);
+    font: 700 clamp(26px, 3vw, 34px)/1.1 var(--dore-headings);
+    letter-spacing: -.02em;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-actions,
+  html[data-dore-look="redesign"] .dore-signed-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-window {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--dore-warn-bg);
+    color: var(--dore-warn-text);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-window[data-open] {
+    background: var(--dore-tint);
+    color: var(--dore-open);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-label {
+    margin: 0;
+    color: var(--dore-muted);
+    font: 700 11px/1.4 var(--dore-body);
+    letter-spacing: .055em;
+    text-transform: uppercase;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-muted {
+    color: var(--dore-muted);
+    font-size: 12px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-block: 18px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-tile,
+  html[data-dore-look="redesign"] .dore-signed-panel {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--dore-line);
+    border-radius: 14px;
+    background: var(--dore-card);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-tile {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-tile > strong {
+    font: 600 22px/1.15 var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-tile[data-attention] {
+    background: var(--dore-warn-bg);
+    color: var(--dore-warn-text);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard [hidden],
+  html[data-dore-look="redesign"] .dore-signed-feedback:empty { display: none !important; }
+
+  html[data-dore-look="redesign"] .dore-signed-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, .37fr);
+    gap: clamp(12px, 1.8vw, 28px);
+    align-items: start;
+  }
+
+  html[data-dore-look="redesign"] :is(.dore-signed-main, .dore-signed-rail) {
+    display: grid;
+    min-width: 0;
+    gap: 14px;
+    align-content: start;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard h2 {
+    margin: 0 0 8px;
+    color: var(--dore-ink);
+    font: 600 18px/1.25 var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-toolbar h2 { margin: 0 auto 0 0; }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard :is(button, select, .dore-signed-audit-link):not(.dore-signed-calendar-block) {
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 5px 9px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    background: var(--dore-card);
+    color: var(--dore-ink);
+    font: 600 13px/1.2 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .dore-signed-audit-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--dore-ink) !important;
+    text-decoration: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard button:disabled { opacity: .62; cursor: default; }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard button.dore-signed-primary {
+    width: 100%;
+    min-height: 44px;
+    border-color: var(--dore-ink);
+    background: var(--dore-ink);
+    color: var(--dore-card);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard :is(button, input, select, a):focus-visible {
+    outline: 2px solid var(--dore-link);
+    outline-offset: 2px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-select-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-row-select {
+    display: block;
+    margin: 6px auto 0;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--dore-ink);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-table-labels {
+    display: grid;
+    grid-template-columns: var(--dore-signed-table);
+    gap: 8px;
+    margin-bottom: -14px;
+    padding: 8px 12px;
+    border: 1px solid var(--dore-line);
+    border-radius: 12px 12px 0 0;
+    background: var(--dore-well);
+    color: var(--dore-muted);
+    font: 700 10px/1.3 var(--dore-body);
+    letter-spacing: .055em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard [data-dore-registration-card] {
+    margin: 0;
+    border-radius: 0;
+    border-top: 0;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard [data-dore-registration-card] > tbody > tr:is(.dore-card-columns, :has(td.classHeader)) {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard [data-dore-registration-card] > tbody > tr.classRow {
+    grid-template-columns: var(--dore-signed-table);
+    grid-template-areas: "choice section time hours status actions" "choice section days hours status actions" "choice section room hours status actions";
+    column-gap: 8px;
+    border-top: 0;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard [data-dore-registration-card] > tbody > tr.classRow:has([data-dore-meeting-summary]) {
+    grid-template-areas: "choice section time hours status actions" "choice section room hours status actions";
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .classRow:has(.dore-registration-status[data-status="waiting"])
+    :is([data-dore-registration-cell="actions"], .classActionButtons):has(.dore-signed-row-action) {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .classRow:has(.dore-registration-status[data-status="waiting"])
+    [data-dore-registration-cell="actions"] :is(a, button):has(.dore-signed-row-action) {
+    flex: none;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .classRow:has(.dore-registration-status[data-status="waiting"])
+    [data-dore-registration-cell="actions"]:has(.dore-signed-row-action) br {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .classRow [data-dore-registration-cell="format"],
+  html[data-dore-look="redesign"] .dore-signed-dashboard .classRow [data-dore-registration-cell="instructor"] {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .classRow > [data-dore-registration-cell="hours"] {
+    display: block;
+    font-weight: 650;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .classSection:has(.dore-signed-class) {
+    font-size: 0 !important;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .classSection:has(.dore-signed-class)::after {
+    content: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-class {
+    display: grid;
+    gap: 3px;
+    font: 600 14px/1.25 var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-class > strong {
+    color: var(--dore-link-ink);
+    font: 700 11px/1.25 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-class small {
+    color: var(--dore-muted);
+    font: 400 12px/1.3 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .dore-signed-class > .rmp-badge {
+    justify-self: start;
+    margin: 2px 0 0;
+    padding: 3px 7px;
+    border-radius: 7px;
+    font: 650 12px/1.3 var(--dore-body);
+    white-space: normal;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .dore-signed-class > .rmp-high { color: #065f46 !important; }
+  html[data-dore-look="redesign"] .dore-signed-dashboard .dore-signed-class > .rmp-mid { color: #92400e !important; }
+  html[data-dore-look="redesign"] .dore-signed-dashboard .dore-signed-class > .rmp-low { color: #991b1b !important; }
+  html[data-dore-look="redesign"] .dore-signed-dashboard .dore-signed-class > .rmp-none { color: #475569 !important; }
+
+  html[data-dore-look="redesign"] .dore-signed-class > .rmp-badge[data-rating-count]::after {
+    content: " · " attr(data-rating-count);
+    white-space: pre-wrap;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard :is(a, button):has(.dore-signed-row-action) {
+    display: inline-grid;
+    place-items: center;
+    min-height: 30px;
+    margin: 0 0 3px;
+    padding: 3px 6px;
+    border: 1px solid var(--dore-control);
+    border-radius: 7px;
+    background: var(--dore-card);
+    color: var(--dore-ink) !important;
+    font: 600 12px/1.2 var(--dore-body);
+    text-decoration: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard :is(a, button):has(.dore-signed-row-action) img {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-check { margin-top: 3px; }
+
+  html[data-dore-look="redesign"] .dore-signed-check small {
+    display: block;
+    margin-block: 3px 0;
+    color: var(--dore-muted);
+    font-size: 11px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-pill {
+    display: inline-block;
+    padding: 4px 7px;
+    border-radius: 999px;
+    background: var(--dore-tint);
+    color: var(--dore-open);
+    font: 650 11px/1.25 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-check[data-attention] .dore-signed-pill,
+  html[data-dore-look="redesign"] .dore-signed-wait-list .dore-signed-pill {
+    background: var(--dore-warn-bg);
+    color: var(--dore-warn-text);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-wait-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-wait-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    position: static;
+    height: auto;
+    padding: 8px 0;
+    border-top: 1px solid var(--dore-line);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-facts {
+    margin: 0 0 12px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    gap: 8px;
+    padding-block: 6px;
+    border-block-end: 1px solid var(--dore-line);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-facts :is(dt, dd),
+  html[data-dore-look="redesign"] .dore-signed-tile > strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-facts dd {
+    margin: 0;
+    font-weight: 650;
+    text-align: end;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-calendar { overflow-x: auto; }
+
+  html[data-dore-look="redesign"] .dore-signed-calendar-grid {
+    display: grid;
+    grid-template-columns: 35px repeat(var(--dore-days), minmax(0, 1fr));
+    gap: 4px;
+    min-width: 220px;
+    margin-block: 8px;
+  }
+
+  html[data-dore-look="redesign"] [data-kind="enrolled"] .dore-signed-calendar-grid {
+    min-width: 520px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-calendar-day {
+    display: grid;
+    grid-template-rows: 22px calc(var(--dore-calendar-hours) * 23px);
+    font-size: 11px;
+    text-align: center;
+  }
+
+  html[data-dore-look="redesign"] [data-kind="enrolled"] .dore-signed-calendar-day {
+    grid-template-rows: 22px calc(var(--dore-calendar-hours) * 35px);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-calendar-well,
+  html[data-dore-look="redesign"] .dore-signed-calendar-times {
+    position: relative;
+    min-width: 0;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-calendar-well {
+    border-radius: 7px;
+    background: var(--dore-well);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-calendar-times {
+    margin-top: 22px;
+    color: var(--dore-muted);
+    font-size: 10px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-calendar-times span { position: absolute; inset-inline-start: 0; }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard button.dore-signed-calendar-block {
+    position: absolute;
+    inset-inline: 0;
+    box-sizing: border-box;
+    min-height: 16px;
+    padding: 1px 2px;
+    overflow: hidden;
+    border: 1px solid #000;
+    border-radius: 4px;
+    background: #16150f;
+    color: #fff;
+    font: 600 10px/1.15 var(--dore-body);
+    text-align: start;
+  }
+
+  html[data-dore-look="redesign"] button.dore-signed-calendar-block:first-child { background: var(--dore-gold); color: var(--dore-accent-ink, #16150f); }
+  html[data-dore-look="redesign"] button.dore-signed-calendar-block span { display: block; }
+  html[data-dore-look="redesign"] button.dore-signed-calendar-block[data-wait] {
+    border: 2px dashed var(--dore-wait);
+    background: var(--dore-card);
+    color: var(--dore-wait);
+  }
+
+  html[data-dore-look="redesign"] button.dore-signed-calendar-block[data-conflict] { outline: 2px solid var(--dore-wait-fill); }
+
+  html[data-dore-look="redesign"] .dore-signed-legend {
+    display: flex;
+    gap: 10px;
+    color: var(--dore-muted);
+    font-size: 12px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-legend span::before {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 11px;
+    height: 11px;
+    margin-inline-end: 4px;
+    border: 1px solid #000;
+    border-radius: 2px;
+    background: var(--dore-gold);
+    content: "";
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-legend .dore-signed-wait-key::before {
+    border: 2px dashed var(--dore-wait);
+    background: transparent;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-schedule-highlight] {
+    outline: 2px solid var(--dore-link);
+    outline-offset: -2px;
+  }
+
+  @media (max-width: 900px) {
+    html[data-dore-look="redesign"] .dore-signed-columns { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 760px) {
+    html[data-dore-look="redesign"] #carousel[data-dore-wide-view] [data-dore-expanded-slide] .dore-signed-dashboard {
+      width: calc(100vw - 40px);
+    }
+
+    html[data-dore-look="redesign"] .dore-signed-table-labels { display: none !important; }
+
+    html[data-dore-look="redesign"] .dore-signed-dashboard [data-dore-registration-card] > tbody > tr.classRow {
+      grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr) auto;
+      grid-template-areas: "choice section section actions" "choice time time actions" "choice days room room" "choice hours status status";
+      border-top: 1px solid var(--dore-line);
+    }
+
+    html[data-dore-look="redesign"] .dore-signed-dashboard [data-dore-registration-card] > tbody > tr.classRow:has([data-dore-meeting-summary]) {
+      grid-template-areas: "choice section section actions" "choice time time actions" "choice room room room" "choice hours status status";
+    }
+  }
+}
+
+.dore-schedule-print { display: none; }
+
+@media print {
+  :is(.dore-signed-band, .dore-signed-stats, .dore-signed-feedback, .dore-signed-rail, .dore-signed-toolbar, .dore-signed-table-labels, .dore-signed-panel),
+  body:has(> .dore-schedule-print) > :not(.dore-schedule-print) {
+    display: none !important;
+  }
+
+  @page dore-schedule { size: landscape; margin: 12mm; }
+
+  body:has(> .dore-schedule-print) {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .dore-schedule-print {
+    display: block;
+    page: dore-schedule;
+    font: 12px/1.25 system-ui, sans-serif;
+    color: #000;
+  }
+
+  .dore-schedule-print h2 {
+    margin: 0 0 4px;
+    font: 700 20px/1.25 system-ui, sans-serif;
+  }
+
+  .dore-schedule-print > p { margin: 0 0 12px; }
+
+  .dore-schedule-print .dore-signed-legend {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .dore-schedule-print .dore-signed-legend span::before {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-inline-end: 4px;
+    border: 1px solid #000;
+    content: "";
+  }
+
+  .dore-schedule-print .dore-signed-legend .dore-signed-wait-key::before { border: 2px dashed #000; }
+
+  .dore-schedule-print .dore-signed-calendar-grid {
+    display: grid;
+    grid-template-columns: 36px repeat(var(--dore-days), minmax(0, 1fr));
+    gap: 4px;
+    break-inside: avoid;
+  }
+
+  .dore-schedule-print .dore-signed-calendar-day {
+    display: grid;
+    grid-template-rows: 20px min(calc(var(--dore-calendar-hours) * 57px), 495px);
+    text-align: center;
+  }
+
+  .dore-schedule-print :is(.dore-signed-calendar-well, .dore-signed-calendar-times) { position: relative; }
+  .dore-schedule-print .dore-signed-calendar-well { border: 1px solid #ccc; }
+  .dore-schedule-print .dore-signed-calendar-times { margin-top: 20px; }
+  .dore-schedule-print .dore-signed-calendar-times span { position: absolute; inset-inline-start: 0; }
+
+  .dore-schedule-print .dore-signed-calendar-block {
+    appearance: none;
+    position: absolute;
+    inset-inline: 0;
+    box-sizing: border-box;
+    min-height: 0;
+    padding: 1px 3px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: #fff;
+    color: inherit;
+    font: 700 9px/1.05 system-ui, sans-serif;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .dore-schedule-print .dore-signed-calendar-block[data-wait] { border: 2px dashed #000; }
+
+  .dore-schedule-print .dore-signed-calendar-block span {
+    display: block;
+    font-weight: 400;
+  }
+}
+
+@media screen {
+  html[data-dore-look="redesign"] .dore-signed-cart-count {
+    min-width: 18px;
+    margin-inline-start: 5px;
+    padding-inline: 3px;
+    border-radius: 999px;
+    background: #3f392c;
+    color: #f6ebd3;
+    font: 650 11px/18px var(--dore-body);
+    text-align: center;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-cart-count:empty { display: none; }
+}
+
+
+
+@media screen {
+  html[data-dore-look="redesign"]:has([data-kind="enrolled"] .dore-signed-date-trigger)
+    #mainContextMenu #appointmentsContextMenuItem {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-tile > .dore-signed-date-trigger {
+    justify-self: start;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dates-dialog {
+    box-sizing: border-box;
+    width: min(42rem, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 16px;
+    border: 1px solid var(--dore-line);
+    border-radius: 14px;
+    background: var(--dore-card);
+    color: var(--dore-ink);
+    font: 400 14px/1.45 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dates-dialog::backdrop {
+    background: rgb(22 21 15 / .5);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dates-dialog header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dates-dialog h2 {
+    margin: 0;
+    font: 600 20px/1.25 var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dates-dialog button {
+    min-height: 36px;
+    padding-inline: 10px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    background: var(--dore-card);
+    color: var(--dore-ink);
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dates-dialog table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dates-dialog table + table {
+    margin-top: 12px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dates-dialog :is(td, th) {
+    padding: 7px 8px;
+    border-block-end: 1px solid var(--dore-line);
+    color: var(--dore-ink);
+    text-align: start;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dates-dialog :is(th, .career, .subheader) {
+    background: var(--dore-well);
+    font-weight: 650;
+  }
+}
+
+
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-dore-look="redesign"] :is(
+    #searchClassInput, .dore-redesign-columns, .dore-redesign-shortcuts, .dore-redesign-mobile,
+    .dore-redesign-sheet, .dore-signed-dashboard, .dore-signed-dates-dialog
+  ) :is(button, .dore-signed-audit-link, a:has(.dore-signed-row-action)):not(:disabled, [aria-disabled="true"]) {
+    transition: scale 140ms cubic-bezier(.2, .8, .3, 1);
+  }
+
+  html[data-dore-look="redesign"] :is(
+    #searchClassInput, .dore-redesign-columns, .dore-redesign-shortcuts, .dore-redesign-mobile,
+    .dore-redesign-sheet, .dore-signed-dashboard, .dore-signed-dates-dialog
+  ) :is(button, .dore-signed-audit-link, a:has(.dore-signed-row-action)):not(:disabled, [aria-disabled="true"]):active {
+    scale: .975;
+    transition-duration: 70ms;
+  }
+
+  html[data-dore-look="redesign"] :is(.dore-signed-dates-dialog, .dore-redesign-sheet)[open] {
+    animation: dore-dialog-enter 170ms cubic-bezier(.2, .8, .3, 1) both;
+  }
+
+  @keyframes dore-dialog-enter {
+    from { opacity: .75; translate: 0 5px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+
+
+@media screen {
+  html[data-dore-look="redesign"] .dore-enrolled-native-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    clear: both;
+    padding-block: 10px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .dore-enrolled-native-actions :is(#bookNowIndicator, .yui-button, .first-child) {
+    float: none;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard .dore-enrolled-native-actions :is(button, input[type="button"], input[type="submit"], a[href]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 5px 10px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    background: var(--dore-card);
+    color: var(--dore-ink) !important;
+    font: 600 13px/1.2 var(--dore-body);
+    text-decoration: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-enrolled-native-actions #bookNowIndicator button {
+    padding-inline: 10px;
+    background-image: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard[data-kind="enrolled"] [data-dore-registration-card] .classRow
+    > :is([data-dore-registration-cell="choice"], [data-dore-registration-cell="section"], [data-dore-registration-cell="status"], [data-dore-registration-cell="actions"], [data-dore-registration-cell="hours"]) {
+    align-self: center;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard[data-kind="enrolled"] [data-dore-registration-card] .classRow
+    > [data-dore-registration-cell="time"] {
+    align-self: end;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-wait-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-wait-identity {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-wait-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  @media (max-width: 520px) {
+    html[data-dore-look="redesign"] .dore-signed-wait-list li { grid-template-columns: 1fr; }
+    html[data-dore-look="redesign"] .dore-signed-wait-actions { justify-content: flex-start; }
+  }
+}
+
+
+@media screen {
+  html[data-dore-look="redesign"] .dore-results-heading select {
+    box-sizing: border-box;
+    min-height: 40px;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 10px;
+    background: var(--dore-card);
+    color: var(--dore-ink);
+  }
+
+  html[data-dore-look="redesign"] .dore-results-heading select:focus-visible {
+    outline: 2px solid var(--dore-link);
+    outline-offset: 2px;
+  }
+
+  html[data-dore-look="redesign"] :is(.dore-filter-panel, .dore-results-heading) select {
+    align-items: center;
+  }
+
+  html[data-dore-look="redesign"] .dore-filter-panel select {
+    box-sizing: border-box;
+    min-height: 36px;
+    padding-block: 5px;
+  }
+
+  html[data-dore-look="redesign"] .dore-filter-days button {
+    display: grid;
+    place-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  html[data-dore-look="redesign"] .dore-time-range > span {
+    text-align: center;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard[data-kind="enrolled"] {
+    --dore-signed-actions-width: 172px;
+    --dore-registration-stripe: color-mix(in srgb, var(--dore-tint) 65%, var(--dore-card));
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard table[data-dore-registration-card] > tbody > tr[data-dore-registration-stripe] {
+    background: var(--dore-registration-stripe, var(--dore-well));
+  }
+
+  html[data-dore-look="redesign"] #content #carousel .dore-signed-dashboard table[data-dore-registration-card] > tbody > tr > td:not(.classHeader) {
+    border-radius: 0;
+    background: transparent !important;
+  }
+
+  html[data-dore-look="redesign"] .dore-signed-dashboard table[data-dore-registration-card]:nth-last-child(1 of table[data-dore-registration-card]),
+  html[data-dore-look="redesign"] .dore-signed-dashboard table[data-dore-registration-card]:nth-last-child(1 of table[data-dore-registration-card])
+    > tbody > tr:nth-last-child(1 of tr:not(.classTableShim, [hidden], :has(> .classHeader))) {
+    border-end-start-radius: 12px;
+    border-end-end-radius: 12px;
+  }
+
+  html[data-dore-look="redesign"] .dore-week-content .dore-week-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding-block: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] .dore-week-content .dore-week-list li > span {
+    color: var(--dore-muted);
+  }
+}
+
+
+
+@media screen {
+  html[data-dore-look="redesign"] #menuBar > .bd > ul > [data-dore-hide-schedule] {
+    display: none !important;
+  }
+
+  html[data-dore-look="redesign"] #content:has(.dore-catalog-header) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 32px 0 48px;
+    color: var(--dore-ink);
+    font: 400 14px/1.5 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] #content:has(.dore-catalog-header) :is(#catalogMessage, #catalogMessage + h1, .noContextMenu) {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-catalog-header h1 {
+    margin: 0;
+    padding: 0;
+    color: var(--dore-ink);
+    font: 700 36px/1.1 var(--dore-headings);
+    letter-spacing: -.025em;
+  }
+
+  html[data-dore-look="redesign"] .dore-catalog-header p {
+    max-width: 68ch;
+    margin: 8px 0 20px;
+    color: var(--dore-muted);
+  }
+
+  html[data-dore-look="redesign"] .dore-catalog-header a {
+    color: var(--dore-link-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable {
+    display: block;
+    width: min(100%, 660px);
+    margin: 0 0 28px;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable > tbody { display: block; }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable td {
+    display: block;
+    width: auto !important;
+    min-width: 0;
+    padding: 0;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable td:first-child {
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: 13px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable td:first-child img {
+    width: 17px;
+    height: 17px;
+    vertical-align: middle;
+  }
+
+  html[data-dore-look="redesign"]:is([data-dore-palette="midnight"]:not([data-dore-custom-palette]), [data-dore-custom-palette="dark"]) #courseSearchInputTable #readyElement {
+    filter: invert(1);
+    mix-blend-mode: screen;
+  }
+
+  html[data-dore-look="redesign"] #searchCoursesInput {
+    box-sizing: border-box;
+    width: 100% !important;
+    height: 48px;
+    padding: 0 12px 0 40px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    background: var(--dore-card);
+    color: var(--dore-ink);
+    font: 500 15px/1.25 var(--dore-body) !important;
+  }
+
+  html[data-dore-look="redesign"] #searchCoursesInput::placeholder { color: var(--dore-muted); }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable :is(.yui-button, .first-child) {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable :is(#searchCoursesButton, #searchCoursesButton-button):is(button, input) {
+    height: 48px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--dore-gold);
+    color: var(--dore-accent-ink, #16150f);
+    font: 700 14px/1.2 var(--dore-body);
+    cursor: pointer;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable :is(#searchCoursesButton, #searchCoursesButton-button):is(button, input):hover:enabled {
+    background: var(--dore-accent-hover, color-mix(in srgb, var(--dore-gold), #fff 18%));
+  }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable :is(#searchCoursesButton, #searchCoursesButton-button):is(button, input):disabled {
+    border-color: var(--dore-line);
+    background: var(--dore-tint);
+    color: var(--dore-muted);
+    cursor: default;
+  }
+
+  html[data-dore-look="redesign"] #content:has(.dore-catalog-header) :is(.carouselPanelBody, .noStudentSearchResults) {
+    width: auto !important;
+    height: auto !important;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  html[data-dore-look="redesign"] .dore-catalog-results-heading {
+    margin: 0 0 9px;
+    color: var(--dore-ink);
+    font: 650 20px/1.2 var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] .dore-catalog-results-heading:empty { margin: 0; }
+
+  html[data-dore-look="redesign"] #searchCoursesResults .courseSearchResult:not(:has(table)) {
+    padding: 16px;
+    border: 1px solid var(--dore-line);
+    border-radius: 12px;
+    background: var(--dore-card);
+    color: var(--dore-muted);
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable {
+    width: 100% !important;
+    margin: 0;
+    border: 1px solid var(--dore-line);
+    border-radius: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: clip;
+    background: var(--dore-card);
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable th.courseHeader {
+    height: auto;
+    min-width: 0 !important;
+    padding: 9px 10px;
+    background: var(--dore-tint);
+    color: var(--dore-muted);
+    font: 650 12px/1.3 var(--dore-body);
+    text-align: start;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable th:first-child { border-start-start-radius: 11px; }
+  html[data-dore-look="redesign"] #courseSearchResultTable th:last-child { border-start-end-radius: 11px; }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable th a {
+    color: inherit;
+    font: inherit;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable .sortarrow {
+    display: inline-grid;
+    grid-template-rows: 4px 4px;
+    gap: 2px;
+    margin-inline-start: 6px;
+    font-size: 0;
+    vertical-align: middle;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable .sortarrow img { display: none; }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable .sortarrow::before,
+  html[data-dore-look="redesign"] #courseSearchResultTable .sortarrow::after {
+    width: 5px;
+    height: 5px;
+    border-block-start: 1px solid currentColor;
+    border-inline-start: 1px solid currentColor;
+    transform: rotate(45deg);
+    content: "";
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable .sortarrow::after { transform: rotate(225deg); }
+  html[data-dore-look="redesign"] #courseSearchResultTable .sortarrow:has(img[src$="arrowup.gif"])::after,
+  html[data-dore-look="redesign"] #courseSearchResultTable .sortarrow:has(img[src$="arrowdown.gif"])::before {
+    visibility: hidden;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow {
+    background: var(--dore-card);
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow:nth-child(even of .classRow) {
+    background: var(--dore-well);
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow:is(:hover, :focus-within) {
+    background: var(--dore-tint);
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow > td {
+    width: auto;
+    padding: 10px;
+    border-top: 1px solid var(--dore-line);
+    color: var(--dore-ink);
+    font: 400 13px/1.4 var(--dore-body);
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable .catalogNumberContainer {
+    display: inline;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    color: var(--dore-link-ink);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchResultTable td[onclick] { cursor: pointer; }
+
+  html[data-dore-look="redesign"] .dore-catalog-course-title {
+    padding: 0;
+    border: 0;
+    background: transparent !important;
+    color: var(--dore-link-ink) !important;
+    font: 650 14px/1.35 var(--dore-body);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  html[data-dore-look="redesign"] .dore-catalog-course-title:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  html[data-dore-look="redesign"] :is(.dore-catalog-header, #courseSearchInputTable, #courseSearchResultTable) :is(input, button, a):focus-visible {
+    outline: 2px solid var(--dore-link-ink);
+    outline-offset: 2px;
+  }
+
+  html[data-dore-look="redesign"] #courseDetailDialog :is(h1, .detailHeader) {
+    font-family: var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] #courseDetailDialog :is(.detailPanel, .nameValueTable) {
+    font-family: var(--dore-body);
+  }
+
+  @media (max-width: 720px) {
+    html[data-dore-look="redesign"]:has(.dore-catalog-header) #subheader #menuBar > .bd > ul > li > a {
+      min-block-size: 38px;
+      padding-inline: 7px;
+      font-size: 12px;
+    }
+
+    html[data-dore-look="redesign"]:has(.dore-catalog-header) #subheader #menuBar > .bd > ul > .dore-redesign-brand > a {
+      padding-inline: 0 12px;
+      font-size: 17px;
+    }
+
+    html[data-dore-look="redesign"] #content:has(.dore-catalog-header) { padding-block-start: 22px; }
+    html[data-dore-look="redesign"] .dore-catalog-header h1 { font-size: 30px; }
+
+    html[data-dore-look="redesign"] #courseSearchResultTable,
+    html[data-dore-look="redesign"] #courseSearchResultTable > :is(thead, tbody) {
+      display: block;
+    }
+
+    html[data-dore-look="redesign"] #courseSearchResultTable tr:has(th) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 3px 8px;
+      border-radius: 11px 11px 0 0;
+      background: var(--dore-tint);
+    }
+
+    html[data-dore-look="redesign"] #courseSearchResultTable th.courseHeader {
+      padding: 6px 4px;
+      background: transparent;
+    }
+
+    html[data-dore-look="redesign"] #courseSearchResultTable th.unsortable:empty { display: none; }
+
+    html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr) minmax(0, 36%);
+      grid-template-areas: "code number actions" "title title title" "subject subject subject" "school school offered";
+      align-items: start;
+      gap: 4px 7px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--dore-line);
+    }
+
+    html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow > td {
+      min-width: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow > :nth-child(1) { grid-area: code; }
+    html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow > :nth-child(2) { grid-area: subject; }
+    html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow > :nth-child(3) { grid-area: number; }
+    html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow > :nth-child(4) { grid-area: title; }
+    html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow > :nth-child(5) { grid-area: school; }
+    html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow > :nth-child(6) { grid-area: offered; }
+    html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow > :nth-child(7) { grid-area: actions; justify-self: end; }
+
+    html[data-dore-look="redesign"] #courseSearchResultTable td.subject strong { font-weight: 500; }
+    html[data-dore-look="redesign"] #courseSearchResultTable tr.classRow > :is(:nth-child(5), :nth-child(6)) { color: var(--dore-muted); }
+
+    html[data-dore-look="redesign"] #courseDetailDialog :is(#mainSection, #rightSection) {
+      float: none;
+      width: 100%;
+    }
+  }
+}
+
+@media print {
+  html[data-dore-look="redesign"] #content:has(.dore-catalog-header) :is(#catalogMessage, #catalogMessage + h1) {
+    display: none;
+  }
+}
+
+
+@media screen {
+  html[data-dore-look="redesign"] #carousel .carouselPanelHeader:has(#courseSearchInputTable) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    height: auto;
+    padding-block: 14px;
+  }
+
+  html[data-dore-look="redesign"] #carousel .carouselPanelHeader:has(#courseSearchInputTable) > h1 {
+    float: none;
+    margin: 0;
+    padding: 0;
+    color: var(--dore-ink);
+    font: 700 26px/1.15 var(--dore-headings);
+    letter-spacing: -.02em;
+  }
+
+  html[data-dore-look="redesign"] #carousel .carouselPanelHeader:has(#courseSearchInputTable) .yui-pg-container {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+
+  html[data-dore-look="redesign"] #carousel .carouselPanelHeader:has(#courseSearchInputTable)
+    .yui-pg-container a:is(.yui-pg-previous, .yui-pg-next) {
+    box-sizing: border-box;
+    min-height: 48px;
+  }
+
+  html[data-dore-look="redesign"] .carouselPanelHeader #courseSearchInputTable {
+    flex: 1 1 320px;
+    width: auto;
+    margin: 0;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable :is(#searchCoursesInput, button#searchCoursesButton, #searchCoursesButton-button) {
+    border-radius: 12px;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable :is(button#searchCoursesButton, #searchCoursesButton-button):enabled {
+    background: var(--dore-gold) !important;
+    color: var(--dore-accent-ink, #16150f) !important;
+  }
+
+  html[data-dore-look="redesign"] #courseSearchInputTable :is(button#searchCoursesButton, #searchCoursesButton-button):hover:enabled {
+    background: var(--dore-accent-hover, color-mix(in srgb, var(--dore-gold), #fff 18%)) !important;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] {
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid var(--dore-line);
+    border-radius: 14px;
+    background: var(--dore-card) !important;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] b.niftycorners { display: none; }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] > .contextMenuItem {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    float: none;
+    box-sizing: border-box;
+    width: auto !important;
+    min-width: 86px;
+    height: auto;
+    margin: 0;
+    padding: 8px 12px 5px;
+    border: 0;
+    cursor: pointer;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] > .contextMenuItem:first-of-type {
+    border-start-start-radius: 13px;
+    border-end-start-radius: 13px;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] > .contextMenuItem:has(#plannerCount) {
+    border-inline-start: 1px solid var(--dore-line);
+    border-start-end-radius: 13px;
+    border-end-end-radius: 13px;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] > .contextMenuItem:is(:hover, :focus-within),
+  html[data-dore-look="redesign"]:not(:has([data-dore-expanded-slide]:not(:has(#searchCoursesInput)))) [data-dore-catalog-shortcuts] > .contextMenuItem:not(:has(#plannerCount)),
+  html[data-dore-look="redesign"]:has([data-dore-expanded-slide]:not(:has(#searchCoursesInput))) [data-dore-catalog-shortcuts] > .contextMenuItem:has(#plannerCount) {
+    background: var(--dore-tint) !important;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] .contextItemHeader {
+    padding: 0;
+    border: 0;
+    color: var(--dore-ink) !important;
+    font: 650 13px/1.3 var(--dore-body);
+    text-align: start;
+    text-transform: none;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] .contextItemBody {
+    flex: 1;
+    padding: 3px 0 0;
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] .contextItemBody img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] > .contextMenuItem:not(:has(#plannerCount)) .contextItemBody {
+    position: relative;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] > .contextMenuItem:not(:has(#plannerCount)) .contextItemBody img {
+    opacity: 0;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] > .contextMenuItem:not(:has(#plannerCount))
+    .contextItemBody::before,
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] > .contextMenuItem:not(:has(#plannerCount))
+    .contextItemBody::after {
+    position: absolute;
+    box-sizing: border-box;
+    color: var(--dore-link-ink);
+    pointer-events: none;
+    content: "";
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] > .contextMenuItem:not(:has(#plannerCount)) .contextItemBody::before {
+    inset-block-start: 6px;
+    inset-inline-start: 2px;
+    width: 13px;
+    height: 13px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] > .contextMenuItem:not(:has(#plannerCount)) .contextItemBody::after {
+    inset-block-start: 17px;
+    inset-inline-start: 13px;
+    width: 6px;
+    border-top: 2px solid currentColor;
+    transform: rotate(45deg);
+    transform-origin: left center;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] #plannerCount {
+    margin: 0;
+    color: var(--dore-ink) !important;
+    font: 700 19px/1.2 var(--dore-body);
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[data-dore-look="redesign"] [data-dore-catalog-shortcuts] .units {
+    margin-inline-start: 2px;
+    color: var(--dore-muted) !important;
+    font: 500 12px/1.2 var(--dore-body);
+    text-transform: lowercase;
+  }
+
+  html[data-dore-look="redesign"] #content:has(#swapClassDialog) {
+    box-sizing: border-box;
+    width: 100%;
+    padding-block: 14px 32px;
+  }
+
+  html[data-dore-look="redesign"] #swapClassDialog {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none;
+    margin: 0 0 16px !important;
+    padding: 16px;
+    border: 1px solid var(--dore-line) !important;
+    border-radius: 12px;
+    background: var(--dore-card) !important;
+    color: var(--dore-ink);
+    font: 400 14px/1.45 var(--dore-body);
+  }
+
+  html[data-dore-look="redesign"] .dore-swap-intro h1 {
+    margin: 0;
+    padding: 0;
+    font: 700 28px/1.15 var(--dore-headings);
+    color: var(--dore-ink);
+  }
+
+  html[data-dore-look="redesign"] .dore-swap-intro p {
+    margin: 5px 0 14px;
+    color: var(--dore-muted);
+  }
+
+  html[data-dore-look="redesign"] #swapClassDialog #swapInstructions:not(:has(#swap_dropClass, #swap_enrollClass, button)) {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] #swapClassDialog :is(#swap_dropClass, #swap_enrollClass) {
+    margin: 4px 0 12px;
+    padding: 9px 12px;
+    border: 1px solid var(--dore-line);
+    border-radius: 8px;
+    background: var(--dore-well);
+    color: var(--dore-muted);
+  }
+
+  html[data-dore-look="redesign"] #content:has(#swapClassDialog) :is(#swapClassDialog, #carousel) table.classTable {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    background: var(--dore-card) !important;
+    color: var(--dore-ink);
+  }
+
+  html[data-dore-look="redesign"] #content:has(#swapClassDialog) :is(#swapClassDialog, #carousel) :is(.classHeader, .classHeaderRounded) {
+    padding: 5px 8px;
+    border-radius: 8px 8px 0 0;
+    background: var(--dore-tint) !important;
+    color: var(--dore-ink) !important;
+    font: 650 15px/1.3 var(--dore-headings);
+  }
+
+  html[data-dore-look="redesign"] #content:has(#swapClassDialog) :is(#swapClassDialog, #carousel) .classHeaderRounded b.niftycorners {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] #content:has(#swapClassDialog) :is(#swapClassDialog, #carousel) tr.classRow > td {
+    padding: 6px;
+    background: transparent !important;
+    color: var(--dore-ink) !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look="redesign"] #swapClassDialog :is(.yui-button, .first-child) {
+    margin: 0 3px;
+    border: 0;
+    background: none;
+  }
+
+  html[data-dore-look="redesign"] #content:has(#swapClassDialog) :is(#swapClassDialog button, #carousel :is(a, button):has(.dore-signed-row-action)) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 4px 10px;
+    border: 1px solid var(--dore-control);
+    border-radius: 8px;
+    background: var(--dore-card);
+    color: var(--dore-ink) !important;
+    font: 650 13px/1.25 var(--dore-body);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  html[data-dore-look="redesign"] #swapClassDialog button:is(#swapExecute, #swapExecute-button):enabled {
+    border-color: transparent;
+    background: var(--dore-gold);
+    color: var(--dore-accent-ink, #16150f) !important;
+  }
+
+  html[data-dore-look="redesign"] #swapClassDialog button:disabled {
+    background: var(--dore-tint);
+    color: var(--dore-muted) !important;
+  }
+
+  html[data-dore-look="redesign"] #content:has(#swapClassDialog) #carousel :is(a, button):has(.dore-signed-row-action) img {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    html[data-dore-look="redesign"] #content:has(#swapClassDialog) #carousel[data-dore-wide-view] {
+      container-type: inline-size;
+      width: 100% !important;
+      max-width: 100%;
+    }
+
+    html[data-dore-look="redesign"] #content:has(#swapClassDialog) #carousel[data-dore-wide-view] .yui-carousel-content {
+      width: 100% !important;
+      height: auto !important;
+    }
+
+    html[data-dore-look="redesign"] #content:has(#swapClassDialog) #carousel[data-dore-wide-view] .yui-carousel-element {
+      height: auto !important;
+    }
+
+    html[data-dore-look="redesign"] #content:has(#swapClassDialog) #carousel[data-dore-wide-view] .yui-carousel-element > li[data-dore-expanded-slide] {
+      position: relative !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+    html[data-dore-look="redesign"] #content:has(#swapClassDialog) #carousel[data-dore-wide-view] .yui-carousel-element > li:not([data-dore-expanded-slide]) {
+      visibility: hidden;
+    }
+
+    html[data-dore-look="redesign"] #content:has(#swapClassDialog) #carousel[data-dore-wide-view] [data-dore-expanded-slide] :is(.carouselPanelHeader, .carouselPanelBody) {
+      box-sizing: border-box;
+      width: calc(100cqi - 8px) !important;
+      overflow-x: auto;
+    }
+
+    html[data-dore-look="redesign"] #swapClassDialog :is(#swap_dropClass, #swap_enrollClass) { overflow-x: auto; }
+
+    html[data-dore-look="redesign"] .dore-signed-dashboard[data-kind="enrolled"] [data-dore-registration-card]
+      > tbody > tr.classRow:has(.dore-registration-status[data-status="waiting"]) {
+      grid-template-columns: 36px repeat(3, minmax(0, 1fr));
+      grid-template-areas: "choice section section section" "choice time time time" "choice room room room"
+        "choice hours status status" ". actions actions actions";
+    }
+  }
+}

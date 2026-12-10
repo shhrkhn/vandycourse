@@ -1,16 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "Vandy RMP Integration",
-  "version": "0.1.0",
-  "description": "Shows Rate My Professors ratings next to instructor names in Vanderbilt YES class search.",
-  "permissions": ["storage"],
+  "name": "DoreHelm",
+  "version": "1.0.0",
+  "description": "Compare professor ratings in Vanderbilt YES, build conflict-free class schedules, customize YES, and schedule enrollment.",
+  "homepage_url": "https://github.com/shhrkhn/dorehelm",
+  "permissions": ["storage", "alarms", "notifications", "power"],
   "host_permissions": [
     "https://www.ratemyprofessors.com/*",
     "https://more.app.vanderbilt.edu/*"
   ],
   "background": {
-    "service_worker": "service-worker.js",
-    "scripts": ["service-worker.js"]
+    "service_worker": "service-worker.js"
   },
   "content_scripts": [
     {
@@ -18,7 +18,14 @@
         "https://more.app.vanderbilt.edu/*"
       ],
       "js": ["content.js"],
-      "run_at": "document_idle"
+      "css": ["yes-appearance.css", "yes-redesign.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/anchor.png", "fonts/inter.woff2", "fonts/space-grotesk.woff2"],
+      "matches": ["https://more.app.vanderbilt.edu/*"]
     }
   ],
   "icons": {
@@ -26,21 +33,18 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "browser_specific_settings": {
-  "gecko": {
-    "id": "vandy-rmp@khanshaheer20008",
-    "strict_min_version": "140.0",
-    "data_collection_permissions": {
-      "required": ["websiteContent"]
+  "commands": {
+    "open-yes-cart": {
+      "suggested_key": { "default": "Alt+X" },
+      "description": "Open the Vanderbilt YES registration cart"
     }
-  }
-},
+  },
   "action": {
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     },
-    "default_title": "Vandy RMP Integration"
+    "default_title": "Open DoreHelm"
   }
 }

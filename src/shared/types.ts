@@ -1,3 +1,5 @@
+import type { Catalog } from './planning';
+
 export interface RMPResult {
   legacyId: number;
   firstName: string;
@@ -18,10 +20,10 @@ export interface CachedEntry {
   timestamp: number;
 }
 
-export interface MessageToSW {
-  type: 'GET_PROFESSOR';
-  name: string;
-}
+export type MessageToSW =
+  | { type: 'GET_PROFESSOR'; name: string }
+  | { type: 'IMPORT_SECTIONS'; catalog: Catalog }
+  | { type: 'OPEN_APPEARANCE' };
 
 export interface MessageFromSW {
   type: 'PROFESSOR_RESULT';

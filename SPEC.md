@@ -1,4 +1,4 @@
-# SPEC.md — Vandy RMP Integration: Mock Demo Interface Contract
+# SPEC.md — DoreHelm: Mock Demo Interface Contract
 
 **Status: FROZEN (rev 2, 2026-07-27).** This is the shared source of truth for three
 parallel workstreams: the mock demo page (`docs/demo/`), the GIF recorder
@@ -22,17 +22,15 @@ Non-goals: no real RMP network calls, no build step, no frameworks, no real facu
 
 ## 2. File layout (consumers depend on these EXACT paths)
 
-GitHub Pages is served from **`main` branch, `/docs` folder**. The existing privacy
-policy currently at repo-root `index.md` **moves to `docs/index.md`** so that its live
-URL — `https://shaheerrrrr.github.io/vandy-rmp-integration/` — stays byte-identical.
-This is a hard constraint: that URL may be filed with the Chrome Web Store / Firefox AMO
-listings. The demo lives one level down.
+GitHub Pages is served from the **`main` branch, `/docs` folder**. The privacy
+policy lives at `docs/index.md` and is published at
+`https://shaheerkhan.org/dorehelm/`. The demo lives one level down.
 
 ```
 docs/
-  index.md              # privacy policy, MOVED from repo root (URL must not change)
+  index.md              # privacy policy at /dorehelm/
   demo/
-    index.html          # the demo page      -> /vandy-rmp-integration/demo/
+    index.html          # the demo page      -> /dorehelm/demo/
     styles.css          # all styling
     demo.js             # table render + toggle + animation + state signal
     seed-data.js        # the fabricated course/professor data (§8)
@@ -47,8 +45,8 @@ Canonical URLs and paths:
 
 | Thing              | Value                                                          |
 |--------------------|----------------------------------------------------------------|
-| Live demo          | `https://shaheerrrrr.github.io/vandy-rmp-integration/demo/`     |
-| Privacy policy     | `https://shaheerrrrr.github.io/vandy-rmp-integration/`          |
+| Live demo          | `https://shaheerkhan.org/dorehelm/demo/`     |
+| Privacy policy     | `https://shaheerkhan.org/dorehelm/`          |
 | GIF on disk        | `docs/demo/demo.gif`                                            |
 | GIF from README    | `docs/demo/demo.gif` (README is at repo root — relative path)   |
 

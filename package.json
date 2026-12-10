@@ -1,10 +1,10 @@
 {
-  "name": "vandy-rmp-integration",
-  "version": "0.1.0",
+  "name": "dorehelm",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "vite build --config vite.config.content.ts && vite build --config vite.config.sw.ts",
-    "dev": "concurrently \"vite build --watch --config vite.config.content.ts\" \"vite build --watch --config vite.config.sw.ts\"",
+    "build": "vite build --config vite.config.content.ts && vite build --config vite.config.sw.ts && vite build",
+    "dev": "concurrently \"vite build --watch --config vite.config.content.ts\" \"vite build --watch --config vite.config.sw.ts\" \"vite build --watch\"",
     "typecheck": "tsc --noEmit",
     "demo:gif": "node scripts/record-demo.mjs",
     "demo:serve": "node scripts/record-demo.mjs --serve-only"

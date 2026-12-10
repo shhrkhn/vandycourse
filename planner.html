@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DoreHelm · Chart</title>
+    <link rel="icon" href="./icons/icon48.png">
+    <link rel="stylesheet" href="./src/planner/planner.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#chart">Skip to Chart</a>
+    <aside class="rail">
+      <a class="brand" href="#chart">
+        <img src="./icons/icon48.png" width="42" height="42" alt="">
+        <span>DoreHelm</span>
+      </a>
+      <nav class="feature-nav" aria-label="DoreHelm features">
+        <a href="#chart" aria-current="location"><img src="./icons/chart.png" width="20" height="20" alt="">Chart</a>
+        <a href="#starboard"><img src="./icons/starboard.png" width="20" height="20" alt="">Starboard</a>
+        <a href="#anchor"><img src="./icons/anchor.png" width="20" height="20" alt="">Anchor</a>
+        <a href="#appearance">Appearance</a>
+      </nav>
+      <a id="open-yes" class="yes-link" data-yes-link target="_blank" rel="noopener">Open Vanderbilt YES</a>
+    </aside>
+    <main>
+      <section id="chart" class="chart-intro" aria-labelledby="chart-heading">
+        <div class="intro-copy">
+          <h1 id="chart-heading">Chart your course.</h1>
+          <p>Build a Vanderbilt schedule around the classes and hours that work for you.</p>
+        </div>
+        <img class="intro-image" src="./images/chart-desk.jpg" width="840" height="440" alt="">
+      </section>
+
+      <form id="plan" class="workbench" aria-label="Build a schedule">
+        <section class="plan-section course-section" aria-labelledby="courses-heading">
+          <h2 id="courses-heading">Course options</h2>
+          <p id="course-source">Load your live YES cart or use <strong>Save to Chart</strong> in class search to plan from saved sections.</p>
+          <div class="feature-actions">
+            <button id="load-cart" class="secondary" type="button">Load YES cart</button>
+            <button id="use-saved" class="secondary" type="button" hidden>Use saved courses</button>
+          </div>
+          <p id="cart-load-status" role="status" hidden></p>
+          <div class="term-row">
+            <label>Term <select id="term" disabled></select></label>
+            <label>Schedule size <input id="count" type="number" min="1" value="4" required></label>
+          </div>
+          <div id="courses" aria-live="polite"><p class="loading-state">Loading saved courses…</p></div>
+        </section>
+        <section class="plan-section availability" aria-labelledby="availability-heading">
+          <h2 id="availability-heading">Your availability</h2>
+          <p>Choose the days you’re available and set a time range for each in Central time.</p>
+          <div id="windows"></div>
+        </section>
+        <div class="generate">
+          <button id="build" type="submit" disabled>Find schedules</button>
+          <p id="status" role="status"></p>
+        </div>
+      </form>
+      <section id="schedules" aria-label="Suggested schedules"></section>
+      <dialog id="apply-schedule" aria-labelledby="apply-heading">
+        <h2 id="apply-heading">Apply schedule to YES</h2>
+        <p>These sections will be removed from your YES cart. The sections in your chosen schedule will stay in the cart.</p>
+        <ul id="cart-removals"></ul>
+        <form method="dialog" class="feature-actions">
+          <button value="cancel" class="secondary" autofocus>Cancel</button>
+          <button value="apply">Apply schedule</button>
+        </form>
+      </dialog>
+
+      <section id="starboard" class="feature-section" aria-labelledby="starboard-heading">
+        <div class="feature-heading">
+          <span class="feature-icon"><img src="./icons/starboard.png" width="23" height="23" alt=""></span>
+          <h2 id="starboard-heading">Starboard</h2>
+        </div>
+        <div class="feature-body">
+          <p>See Rate My Professors ratings next to instructors in YES. Click a rating to open the professor’s profile.</p>
+          <a class="text-link" data-yes-link target="_blank" rel="noopener">Open class search in YES</a>
+        </div>
+      </section>
+
+      <section id="anchor" class="feature-section" aria-labelledby="registration-heading">
+        <div class="feature-heading">
+          <span class="feature-icon"><img src="./icons/anchor.png" width="23" height="23" alt=""></span>
+          <h2 id="registration-heading">Anchor</h2>
+        </div>
+        <div class="feature-body">
+          <p id="registration-status" role="status">Open Anchor in your YES cart to enroll now or at a scheduled time.</p>
+          <label class="registration-preference"><input id="show-yes-enrollment" type="checkbox" checked> Show Anchor in YES</label>
+          <div class="feature-actions">
+            <button id="registration-cart" class="secondary" type="button" hidden>Go to YES cart</button>
+            <button id="registration-cancel" class="secondary" type="button" hidden>Cancel Anchor</button>
+          </div>
+          <details class="reminder">
+            <summary>Enrollment reminder</summary>
+            <p>Get a Chrome notification that opens YES at the time you choose.</p>
+            <form id="reminder">
+              <label>Device date and time <input id="reminder-time" type="datetime-local" required></label>
+              <button type="submit">Set reminder</button>
+              <button type="button" id="cancel-reminder" class="secondary" hidden>Cancel reminder</button>
+            </form>
+            <p id="reminder-status" role="status"></p>
+          </details>
+        </div>
+      </section>
+      <section id="appearance" class="appearance-section" aria-labelledby="appearance-heading">
+        <header class="appearance-heading">
+          <div>
+            <h2 id="appearance-heading">YES appearance</h2>
+            <p>Choose a layout and make its colors your own.</p>
+          </div>
+          <a class="appearance-open" data-yes-link target="_blank" rel="noopener">Open YES</a>
+        </header>
+        <form id="appearance-form">
+          <fieldset id="appearance-controls" disabled>
+            <legend>Layout</legend>
+            <div class="look-options">
+              <label><input type="radio" name="yes-look" value="original" checked><span><strong>Original</strong><small>Classic YES layout</small></span></label>
+              <label><input type="radio" name="yes-look" value="minimal"><span><strong>Minimal</strong><small>Familiar layout with updated controls</small></span></label>
+              <label><input type="radio" name="yes-look" value="redesign"><span><strong>Redesign</strong><small>DoreHelm’s full YES redesign</small></span></label>
+            </div>
+            <h3 id="preset-heading">Start from a palette</h3>
+            <div id="appearance-presets" class="palette-presets" role="group" aria-labelledby="preset-heading"></div>
+            <div class="palette-library" id="palette-library" hidden>
+              <label for="saved-palettes">Saved palettes</label>
+              <select id="saved-palettes"></select>
+              <button type="button" class="secondary" id="delete-palette">Delete</button>
+            </div>
+            <div class="palette-workbench">
+              <section class="palette-preview" aria-labelledby="palette-preview-heading">
+                <header>
+                  <h3 id="palette-preview-heading">Live preview</h3>
+                  <span id="appearance-preview-label">Original</span>
+                </header>
+                <div id="appearance-preview" class="yes-preview" data-look="original" aria-label="Sample YES page">
+                  <div class="yes-preview-nav"><strong>Vanderbilt YES</strong><span>Class Search</span><span>My classes</span></div>
+                  <div class="yes-preview-page">
+                    <h4>Search Classes</h4>
+                    <div class="yes-preview-search"><span>Computer science</span><strong>Search</strong></div>
+                    <div class="yes-preview-results">
+                      <div class="yes-preview-course">
+                        <div><small>CS 2201</small><strong>Program Design and Data Structures</strong><span>MWF · 9:05–9:55 AM</span></div>
+                        <span class="yes-preview-open">Open</span>
+                      </div>
+                      <div class="yes-preview-course">
+                        <div><small>CS 3250</small><strong>Algorithms</strong><span>TR · 11:00 AM–12:15 PM</span></div>
+                        <span class="yes-preview-wait">Wait list</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="palette-editor" aria-labelledby="custom-colors-heading">
+                <h3 id="custom-colors-heading">Fine-tune colors</h3>
+                <div class="palette-color">
+                  <label for="color-background">Background<small>Page canvas</small></label>
+                  <input type="color" id="color-background" data-color-pick="background">
+                  <input type="text" maxlength="7" data-color-text="background" aria-label="Background hex value" spellcheck="false">
+                </div>
+                <div class="palette-color">
+                  <label for="color-main">Main<small>Cards and controls</small></label>
+                  <input type="color" id="color-main" data-color-pick="main">
+                  <input type="text" maxlength="7" data-color-text="main" aria-label="Main hex value" spellcheck="false">
+                </div>
+                <div class="palette-color">
+                  <label for="color-accent">Accent<small>Buttons and highlights</small></label>
+                  <input type="color" id="color-accent" data-color-pick="accent">
+                  <input type="text" maxlength="7" data-color-text="accent" aria-label="Accent hex value" spellcheck="false">
+                </div>
+                <p id="palette-hex-error" role="status" hidden>Enter a hex color like #28465c.</p>
+                <button type="button" class="secondary" id="reset-palette">Reset to preset</button>
+              </section>
+            </div>
+            <section class="palette-contrast" aria-labelledby="palette-contrast-heading">
+              <header><h3 id="palette-contrast-heading">Contrast check</h3><p>Text target 4.5:1</p></header>
+              <dl id="palette-contrast-values"></dl>
+              <p id="palette-contrast-note"></p>
+            </section>
+            <div class="palette-save">
+              <div class="palette-name">
+                <label for="palette-name">Save a copy</label>
+                <input id="palette-name" type="text" placeholder="Name your palette" maxlength="36" autocomplete="off">
+                <button type="button" class="secondary" id="save-palette" disabled>Save palette</button>
+              </div>
+              <button type="submit" id="apply-appearance" disabled>Apply to YES</button>
+            </div>
+          </fieldset>
+          <p id="appearance-status" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/src/planner/index.ts"></script>
+  </body>
+</html>

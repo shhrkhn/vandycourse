@@ -1,0 +1,2451 @@
+/* Palette rules cover YES registration chrome without changing the native controls or print view. */
+@media screen {
+  html[data-dore-appearance-pending] > body {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  html[data-dore-palette="yes"] {
+    --dore-canvas: #f4f2ed;
+    --dore-surface: #fffefa;
+    --dore-alternate: #eee9de;
+    --dore-text: #262319;
+    --dore-rule: #d1c4a4;
+    --dore-heading: #483a21;
+    --dore-heading-text: #fff5db;
+    --dore-link: #6a4c18;
+    --dore-scheme: light;
+  }
+
+  html[data-dore-palette="navy"] {
+    --dore-canvas: #edf2f7;
+    --dore-surface: #ffffff;
+    --dore-alternate: #e5eef6;
+    --dore-text: #1c2e42;
+    --dore-rule: #c5d4df;
+    --dore-heading: #152b49;
+    --dore-heading-text: #fff4d7;
+    --dore-link: #1c537d;
+    --dore-scheme: light;
+  }
+
+  html[data-dore-palette="harbor"] {
+    --dore-canvas: #edf5f1;
+    --dore-surface: #fcfffd;
+    --dore-alternate: #e1efe8;
+    --dore-text: #18372f;
+    --dore-rule: #bbd7c9;
+    --dore-heading: #1b574a;
+    --dore-heading-text: #f6fffa;
+    --dore-link: #165847;
+    --dore-scheme: light;
+  }
+
+  html[data-dore-palette="midnight"] {
+    --dore-canvas: #101d30;
+    --dore-surface: #182a40;
+    --dore-alternate: #213851;
+    --dore-text: #e8f1f9;
+    --dore-rule: #47637e;
+    --dore-heading: #294968;
+    --dore-heading-text: #fff4d7;
+    --dore-link: #b6dfff;
+    --dore-scheme: dark;
+  }
+
+  html[data-dore-theme],
+  html[data-dore-theme] :is(body, #contentWrapper, #content, #searchClassSectionsResults, #StudentCartList_div) {
+    background: var(--dore-canvas) !important;
+    color: var(--dore-canvas-ink, var(--dore-text)) !important;
+    color-scheme: var(--dore-scheme);
+  }
+
+  html[data-dore-theme] :is(#header, #footer, #mainContextMenu, #termSessionMenu, #contextMenu,
+    #advancedSearchContainer, #advancedSearchOptions, #advancedSearchBaseCriteria) {
+    background: var(--dore-surface) !important;
+    color: var(--dore-text) !important;
+    border-color: var(--dore-rule) !important;
+  }
+
+  html[data-dore-theme] :is(#mainContextMenu, #termSessionMenu, #advancedSearchOptions) :is(table, tbody, tr, th, td),
+  html[data-dore-theme] :is(#mainContextMenu, #termSessionMenu) :is(a, label, strong) {
+    background-color: transparent !important;
+    color: inherit !important;
+    border-color: var(--dore-rule) !important;
+  }
+
+  html[data-dore-theme] :is(#mainContextMenu, #waitlistedClassesContextMenuItem) :is(#savedHours, #enrolledHours, #waitingHours, #enrollmentDatesLink) {
+    color: var(--dore-link) !important;
+  }
+
+  html[data-dore-theme] :is(#header, #footer, #content) :is(h1, h2, h3, legend, .classTable .classAbbreviation),
+  html[data-dore-theme] #advancedSearchOptions :is(label, .multiSelectOptionLabel) {
+    color: var(--dore-text) !important;
+  }
+
+  html[data-dore-theme] :is(#header, #footer, #content) a:not(.rmp-badge) {
+    color: var(--dore-link) !important;
+  }
+
+  html[data-dore-theme] #content :is(input[type="text"], input[type="search"], select, textarea, button, input[type="submit"]) {
+    background: var(--dore-surface);
+    color: var(--dore-text);
+    border-color: var(--dore-rule);
+  }
+
+  html[data-dore-theme] #advancedSearchOptions :is(.multiSelectOptionContainer, .multiSelectOptionsContainer) {
+    background: var(--dore-surface);
+    color: var(--dore-text);
+  }
+
+  html[data-dore-theme] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable {
+    background: var(--dore-surface) !important;
+    color: var(--dore-text) !important;
+  }
+
+  html[data-dore-theme] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable tr > td {
+    border-color: var(--dore-rule) !important;
+    background: var(--dore-surface) !important;
+    color: var(--dore-text) !important;
+  }
+
+  html[data-dore-theme] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable tr.even.classRow > td {
+    background: var(--dore-alternate) !important;
+  }
+
+  html[data-dore-theme] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable tr:not(.classRow) > td:not(.classHeader) {
+    background: var(--dore-alternate) !important;
+  }
+
+  html[data-dore-theme] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable :is(.classHeader, .classHeaderRounded) {
+    background: var(--dore-heading) !important;
+    color: var(--dore-heading-text) !important;
+  }
+
+  html[data-dore-theme] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) .classTable :is(.classAbbreviation, .classDescription),
+  html[data-dore-theme] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable tr:not(.classRow) > td:not(.classHeader) :is(span, strong) {
+    color: inherit !important;
+  }
+
+  html[data-dore-theme] #searchClassSectionsInput {
+    color-scheme: var(--dore-scheme);
+    background: var(--dore-surface);
+    border: 1px solid var(--dore-rule);
+    color: var(--dore-text);
+  }
+
+  html[data-dore-look="minimal"] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable {
+    border: 1px solid var(--dore-rule);
+    border-radius: 9px;
+    border-spacing: 0;
+    margin-block: 12px 18px;
+    width: 100%;
+  }
+
+  html[data-dore-look="minimal"] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) .classHeaderRounded {
+    padding: 9px 12px;
+    line-height: 1.4;
+  }
+
+  html[data-dore-look="minimal"] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) .classAbbreviation {
+    font-weight: 750;
+  }
+
+  html[data-dore-look="minimal"] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) tr.classRow > td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--dore-rule);
+  }
+
+  html[data-dore-look="minimal"] #searchClassSectionsInput {
+    min-height: 42px;
+    padding-inline: 10px;
+    border-radius: 6px;
+  }
+
+  html[data-dore-look="minimal"] .rmp-planner-toolbar button {
+    padding: 7px 11px;
+    border: 1px solid var(--dore-rule);
+    border-radius: 6px;
+    background: var(--dore-heading);
+    color: var(--dore-heading-text);
+  }
+}
+
+
+@media screen {
+  html[data-dore-look] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) :is(a, button, select, input):focus-visible,
+  html[data-dore-look] #searchClassSectionsInput:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  html[data-dore-look="minimal"] [data-dore-workspace] {
+
+    --dore-secondary-text: color-mix(in srgb, var(--dore-text), var(--dore-surface) 27%);
+    --dore-selected: color-mix(in srgb, var(--dore-link), var(--dore-surface) 13%);
+    --dore-selected-text: var(--dore-surface);
+    box-sizing: border-box;
+    padding: 4px clamp(12px, 2.5vw, 26px) 24px;
+    border-radius: 18px;
+    background: var(--dore-canvas);
+    color: var(--dore-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+
+  html[data-dore-look="minimal"][data-dore-palette="midnight"] [data-dore-workspace] {
+    --dore-selected: #a7d4f8;
+    --dore-selected-text: #142439;
+  }
+
+  html[data-dore-look="minimal"] #dore-yes-workspace {
+    position: sticky;
+    top: 8px;
+    z-index: 2;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) max-content minmax(112px, 1fr);
+    align-items: center;
+    gap: 6px 12px;
+    max-width: 1200px;
+    margin: 12px 0 22px;
+    padding: 10px 15px;
+    border: 1px solid var(--dore-rule);
+    border-radius: 15px;
+    background: var(--dore-surface);
+    color: var(--dore-text);
+    font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    text-align: start;
+  }
+
+  html[data-dore-look="minimal"] .dore-workspace-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -.015em;
+  }
+
+  html[data-dore-look="minimal"] #dore-yes-workspace nav {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 12px;
+    background: var(--dore-alternate);
+  }
+
+  html[data-dore-look="minimal"] #dore-yes-workspace button {
+    appearance: none;
+    display: inline-grid;
+    place-items: center;
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 0 11px;
+    background: transparent;
+    color: var(--dore-text);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  html[data-dore-look="minimal"] #dore-yes-workspace button[hidden] { display: none; }
+
+  html[data-dore-look="minimal"] #dore-yes-workspace button:hover {
+    background: color-mix(in srgb, var(--dore-rule), var(--dore-surface) 64%);
+  }
+
+  html[data-dore-look="minimal"] #dore-yes-workspace button[aria-pressed="true"] {
+    background: var(--dore-selected);
+    color: var(--dore-selected-text);
+  }
+
+  html[data-dore-look="minimal"] #dore-yes-workspace button:focus-visible {
+    outline: 2px solid var(--dore-link);
+    outline-offset: 2px;
+  }
+
+  html[data-dore-look="minimal"] .dore-workspace-settings {
+    justify-self: end;
+  }
+
+  html[data-dore-look="minimal"] #dore-yes-workspace .dore-workspace-summary {
+    grid-column: 1 / -1;
+    margin: 0 1px;
+    padding-top: 4px;
+    color: var(--dore-secondary-text);
+  }
+
+  @supports (backdrop-filter: blur(12px)) {
+    @media (prefers-reduced-transparency: no-preference) {
+      html[data-dore-look="minimal"] #dore-yes-workspace {
+        background: color-mix(in srgb, var(--dore-surface) 94%, transparent);
+        backdrop-filter: blur(12px);
+      }
+    }
+  }
+
+  html[data-dore-look="minimal"] [data-dore-workspace] h1 {
+    margin-block: 12px 10px;
+    color: var(--dore-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 1.9rem;
+    line-height: 1.18;
+    letter-spacing: -.025em;
+  }
+
+  html[data-dore-look="minimal"] [data-dore-workspace] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) {
+    scroll-margin-top: 110px;
+  }
+
+  html[data-dore-look="minimal"] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable {
+    border-radius: 14px;
+    border: 1px solid var(--dore-rule);
+    overflow: visible;
+    margin-block: 12px 18px;
+    width: 100%;
+  }
+
+  html[data-dore-look="minimal"] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) :is(.classHeaderRounded, td.classHeader) {
+    background: var(--dore-alternate) !important;
+    color: var(--dore-text) !important;
+  }
+
+  html[data-dore-look="minimal"] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) .classHeaderRounded {
+    padding: 10px 13px;
+    border-radius: 13px 13px 0 0;
+    line-height: 1.35;
+  }
+
+  html[data-dore-look="minimal"] :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) .classAbbreviation {
+    font-size: 1.05rem;
+  }
+
+  html[data-dore-look="minimal"] #searchClassSectionsInput {
+    min-height: 44px;
+    max-width: 100%;
+    padding-inline: 12px;
+    border-radius: 10px;
+  }
+
+  html[data-dore-look="minimal"] #searchClassesButton-button {
+    min-height: 44px;
+    padding-inline: 14px;
+    border-radius: 10px;
+    background: var(--dore-selected);
+    color: var(--dore-selected-text);
+    font: inherit;
+    font-weight: 650;
+  }
+
+  /* Search rows become two-line section entries. Cart controls keep their native table layout. */
+  html[data-dore-look="minimal"] #searchClassSectionsResults table.classTable:has(tr.classRow > .classMeetingTimes),
+  html[data-dore-look="minimal"] #searchClassSectionsResults table.classTable:has(tr.classRow > .classMeetingTimes) > tbody {
+    display: block;
+    box-sizing: border-box;
+  }
+
+  html[data-dore-look="minimal"] #searchClassSectionsResults table.classTable:has(tr.classRow > .classMeetingTimes) tr:not(.classRow) {
+    display: table;
+    width: 100%;
+    border-collapse: inherit;
+  }
+
+  html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) {
+    display: grid;
+    grid-template-columns: minmax(55px, .65fr) minmax(70px, .85fr) minmax(52px, .7fr) minmax(100px, 1.2fr) minmax(125px, 1.5fr) minmax(70px, auto);
+    grid-template-areas: "section seats days time instructor actions"
+                         "hours format location location instructor actions";
+    align-items: start;
+    gap: 0 6px;
+    padding: 7px 11px 9px;
+    border-bottom: 1px solid var(--dore-rule);
+    background: var(--dore-surface);
+  }
+
+  html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) > td {
+    width: auto !important;
+    min-width: 0;
+    padding: 3px 3px 4px;
+    overflow-wrap: anywhere;
+    border: 0;
+    background: transparent !important;
+  }
+
+  html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) > .classSection { grid-area: section; font-weight: 700; }
+  html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) > .classAvailability { grid-area: seats; }
+  html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) > .classMeetingDays { grid-area: days; }
+  html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) > .classMeetingTimes { grid-area: time; }
+  html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) > .classInstructor { grid-area: instructor; }
+  html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) > .classActions { grid-area: actions; }
+  html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) > .classHours { grid-area: hours; }
+  html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) > .classType { grid-area: format; }
+  html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) > .classBuilding { grid-area: location; }
+
+  @media (max-width: 650px) {
+    html[data-dore-look="minimal"] #dore-yes-workspace {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 5px 8px;
+    }
+
+    html[data-dore-look="minimal"] #dore-yes-workspace nav { grid-row: 2; grid-column: 1 / -1; justify-self: start; }
+    html[data-dore-look="minimal"] .dore-workspace-settings { grid-row: 1; grid-column: 2; }
+    html[data-dore-look="minimal"] #searchClassSectionsResults tr.classRow:not([hidden]):has(> .classMeetingTimes) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: "section seats actions"
+                           "days time time"
+                           "instructor instructor instructor"
+                           "hours format location";
+    }
+  }
+}
+
+@media print { #dore-yes-workspace { display: none !important; } }
+
+
+@media screen {
+  html[data-dore-look="minimal"] #searchClassSectionsResults table.classTable tr.classRow:not([hidden]):has(> .classMeetingTimes) {
+    background: var(--dore-surface);
+  }
+
+  html[data-dore-look="minimal"] #searchClassSectionsResults table.classTable tr.even.classRow:not([hidden]):has(> .classMeetingTimes) {
+    background: var(--dore-alternate);
+  }
+
+  html[data-dore-look="minimal"] #searchClassSectionsResults table.classTable tr.classRow:not([hidden]):has(> .classMeetingTimes) > td {
+    background: transparent !important;
+  }
+
+}
+
+
+@media screen {
+  html[data-dore-theme] {
+    --dore-label: color-mix(in srgb, var(--dore-text) 78%, var(--dore-surface));
+    --dore-hover: color-mix(in srgb, var(--dore-link) 12%, var(--dore-surface));
+  }
+
+  html[data-dore-theme] :is(#studentSummary, #studentInfoStudent, #studentInfo, #studentInformation) {
+    background: var(--dore-surface) !important;
+    border-color: var(--dore-rule) !important;
+    color: var(--dore-text) !important;
+  }
+
+  html[data-dore-theme] :is(#studentSummary, #studentInfoStudent, #studentInfo, #studentInformation)
+    :is(.studentName, .studentDataSection, .studentDataSectionNoWidth, h2, p, a) {
+    color: var(--dore-text) !important;
+  }
+
+  html[data-dore-theme] :is(#studentSummary, #studentInfoStudent, #studentInfo, #studentInformation) .label {
+    color: var(--dore-label) !important;
+  }
+
+  html[data-dore-theme] #header :is(.menuBarContainer, #menuBar, #menuBar .yuimenu, #menuBar .yuimenu .bd) {
+    background: var(--dore-surface) !important;
+    border-color: var(--dore-rule) !important;
+  }
+
+  html[data-dore-theme] #header #menuBar :is(.yuimenubaritem, .yuimenubaritemlabel, .yuimenuitemlabel) {
+    color: var(--dore-text) !important;
+    border-color: var(--dore-rule) !important;
+  }
+
+  html[data-dore-theme] #header #menuBar :is(a:hover, .yuimenuitem-selected, .yuimenubaritem-selected) {
+    background: var(--dore-hover) !important;
+  }
+
+  html[data-dore-theme] #header #menuBar a:focus-visible,
+  html[data-dore-theme] :is(#termSessionMenu, #mainContextMenu, #enrollmentDatesContainer)
+    :is(a, button, select):focus-visible {
+    outline: 2px solid var(--dore-link) !important;
+    outline-offset: 2px;
+  }
+
+  html[data-dore-theme] :is(#termSessionMenu, #mainContextMenu) b.niftycorners {
+    background: var(--dore-surface) !important;
+  }
+
+  html[data-dore-theme] :is(#selectedTerm, #selectedSession) {
+    color-scheme: var(--dore-scheme);
+    background: var(--dore-surface) !important;
+    color: var(--dore-text) !important;
+    border: 1px solid var(--dore-rule);
+  }
+
+  html[data-dore-theme] #mainContextMenu .contextMenuDivider {
+    border-color: var(--dore-rule);
+  }
+
+  html[data-dore-theme] :is(#mainContextMenu, #waitlistedClassesContextMenuItem) :is(.contextItemHeader, .units, .enrollmentYear, .contextMenuIcon) {
+    color: var(--dore-label) !important;
+    border-color: var(--dore-rule);
+  }
+
+  html[data-dore-theme] #mainContextMenu .contextMenuItem:is(#searchClassesContextMenuItem,
+    #savedClassesContextMenuItem, #enrolledClassesContextMenuItem, #appointmentsContextMenuItem):is(:hover, :focus-within) {
+    background: var(--dore-hover);
+  }
+
+  html[data-dore-theme] #mainContextMenu .contextItemBody .enrolled,
+  html[data-dore-theme] #mainContextMenu #enrolledHours {
+    color: var(--dore-enrolled, var(--dore-link)) !important;
+  }
+
+  html[data-dore-theme] #waitlistedClassesContextMenuItem {
+    box-sizing: border-box;
+    border-color: var(--dore-rule) !important;
+    background: var(--dore-surface) !important;
+  }
+
+  html[data-dore-theme] #waitlistedClassesContextMenuItem:is(:hover, :focus-within) {
+    background: var(--dore-hover) !important;
+  }
+
+  html[data-dore-theme] :is(#mainContextMenu, #waitlistedClassesContextMenuItem) #waitingHours {
+    color: var(--dore-waiting, #785710) !important;
+  }
+
+  html[data-dore-theme] :is(#mainContextMenu, #waitlistedClassesContextMenuItem)
+    :is(#savedHours, #enrolledHours, #waitingHours, #enrollmentClosestDate, .enrollmentYear) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[data-dore-theme] :is(#mainContextMenu, #waitlistedClassesContextMenuItem) .contextItemBody .number {
+    letter-spacing: -.02em;
+  }
+
+  html[data-dore-theme] #appointmentsContextMenuItem :is(#enrollmentDatesLink, .enrollmentNotReady) {
+    color: var(--dore-link) !important;
+  }
+
+  html[data-dore-theme] #appointmentsContextMenuItem .enrollmentYear {
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: .12em;
+    margin-block-start: 0;
+  }
+
+  html[data-dore-theme][data-dore-palette="midnight"] {
+    --dore-enrolled: #a0e4bd;
+    --dore-waiting: #ffda81;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#waitlistedHoursIndicator, #enrolledHoursIndicator) {
+    background: none !important;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#waitlistedHoursIndicator, #enrolledHoursIndicator)::before {
+    content: "";
+    display: block;
+    width: 70%;
+    height: 4px;
+    margin-inline: auto;
+    border-radius: 999px;
+    background: var(--dore-enrolled, #318253);
+    pointer-events: none;
+  }
+
+  html[data-dore-theme][data-dore-look] #waitlistedHoursIndicator::before {
+    background: var(--dore-waiting, #946514);
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#waitlistedHoursIndicator, #enrolledHoursIndicator) b {
+    display: none;
+  }
+
+  html[data-dore-theme] :is(.yui-panel, .yui-module):has(#enrollmentDatesContainer) > :is(.hd, .bd, .ft),
+  html[data-dore-theme] #enrollmentDatesContainer {
+    background: var(--dore-surface) !important;
+    color: var(--dore-text) !important;
+    border-color: var(--dore-rule) !important;
+  }
+
+  html[data-dore-theme] #enrollmentDatesContainer :is(table, td, th, .dateRange, .dateRangesContainer) {
+    background: var(--dore-surface) !important;
+    color: var(--dore-text) !important;
+    border-color: var(--dore-rule) !important;
+  }
+
+  html[data-dore-theme] #enrollmentDatesContainer :is(.subheader, .even, .odd) {
+    background: var(--dore-alternate) !important;
+  }
+
+  html[data-dore-theme] #enrollmentDatesContainer :is(.even, .odd) > td {
+    background: var(--dore-alternate) !important;
+  }
+
+  html[data-dore-theme] #enrollmentDatesContainer .career {
+    background: var(--dore-heading) !important;
+    color: var(--dore-heading-text) !important;
+  }
+
+  html[data-dore-theme] #enrollmentDatesContainer :is(.header, #enrollmentDatesMessage, #noResults, .open) {
+    color: var(--dore-text) !important;
+  }
+
+  html[data-dore-theme] #enrollmentDatesContainer a {
+    color: var(--dore-link) !important;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#studentInfoStudent, #studentInfo, #termSessionMenu, #mainContextMenu) {
+    border: 1px solid var(--dore-rule);
+    border-radius: 11px;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#termSessionMenu, #mainContextMenu) b.niftycorners {
+    display: none;
+  }
+
+  html[data-dore-theme][data-dore-look] #header :is(#studentInfoStudent, #studentInfo) {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 10px 12px;
+  }
+
+  html[data-dore-theme][data-dore-look] #header .smallPhoto img {
+    border-radius: 6px;
+  }
+
+  html[data-dore-theme][data-dore-look] #header #studentInfoStudent .studentName {
+    font-family: inherit;
+    letter-spacing: -.025em;
+  }
+
+  html[data-dore-theme][data-dore-look] #termSessionMenu {
+    box-sizing: border-box;
+    max-width: calc(100% - 18px);
+    padding: 5px 6px;
+  }
+
+  html[data-dore-theme][data-dore-look] #termSessionMenu #contextMenu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+
+  html[data-dore-theme][data-dore-look] #termSessionMenu :is(#selectedTerm, #selectedSession) {
+    box-sizing: border-box;
+    min-height: 34px;
+    max-width: 100%;
+    border-radius: 7px;
+    padding: 4px 8px;
+    font: inherit;
+  }
+
+  html[data-dore-theme][data-dore-look="minimal"] #termSessionMenu #selectedTerm { width: 135px !important; }
+  html[data-dore-theme][data-dore-look="minimal"] #termSessionMenu #selectedSession { width: 195px !important; }
+  html[data-dore-theme][data-dore-look="minimal"] #termSessionMenu :is(#selectedTerm, #selectedSession) { min-height: 44px; }
+
+  html[data-dore-theme] #mainContextMenu:has(> #searchClassesContextMenuItem) {
+    display: flex;
+    align-items: stretch;
+    padding: 0 6px;
+  }
+
+  html[data-dore-theme] #mainContextMenu:has(> #searchClassesContextMenuItem) b.niftycorners {
+    display: none;
+  }
+
+  html[data-dore-theme] #mainContextMenu:has(> #searchClassesContextMenuItem) > .contextMenuItem {
+    float: none;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    border-radius: 7px;
+  }
+
+  html[data-dore-theme] #mainContextMenu:has(> #searchClassesContextMenuItem) > .contextMenuItem > .contextItemBody {
+    flex: 1;
+  }
+
+  html[data-dore-theme][data-dore-look="minimal"] :is(#mainContextMenu .contextMenuItem, #waitlistedClassesContextMenuItem) {
+    border-right: 0;
+    border-radius: 7px;
+  }
+  html[data-dore-theme][data-dore-look="minimal"] :is(#mainContextMenu, #waitlistedClassesContextMenuItem) .contextItemHeader {
+    border-bottom: 0;
+    padding: 3px 6px 1px;
+    font-size: .75rem;
+    text-transform: none;
+  }
+
+  html[data-dore-theme][data-dore-look="minimal"] :is(#mainContextMenu, #waitlistedClassesContextMenuItem) .contextItemBody {
+    box-sizing: border-box;
+    min-height: 35px;
+    padding-block: 2px 6px;
+  }
+
+  html[data-dore-theme] #carousel :is(#enrolledCheckBox, #waitlistedCheckBox, #droppedCheckBox) {
+    background: var(--dore-surface) !important;
+    border-color: var(--dore-rule) !important;
+    border-radius: 6px;
+  }
+
+  html[data-dore-theme] #carousel :is(#enrolledCheckBox, #waitlistedCheckBox, #droppedCheckBox) :is(button, .first-child) {
+    background: transparent !important;
+    color: var(--dore-text) !important;
+    border-color: transparent !important;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel
+    :is(#enrolledCheckBox, #waitlistedCheckBox, #droppedCheckBox) button {
+    min-block-size: 30px;
+    padding-inline: 8px;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .classTable td .enrollmentInfo {
+    font-size: .875rem;
+    color: var(--dore-label) !important;
+  }
+
+  html[data-dore-theme][data-dore-look="minimal"] #enrollmentDatesContainer {
+    box-sizing: border-box;
+    max-inline-size: min(640px, calc(100vw - 32px));
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  html[data-dore-theme][data-dore-look="minimal"] #enrollmentDatesContainer :is(td, th) {
+    padding-block: 5px;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 650px) {
+    html[data-dore-theme][data-dore-look] :is(#leftContextMenu, #mainContextMenu) {
+      float: none;
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+
+    html[data-dore-theme][data-dore-look="minimal"] #mainContextMenu .contextMenuItem:not(#waitlistedClassesContextMenuItem) {
+      width: auto;
+      min-width: 66px;
+    }
+  }
+}
+
+
+@media screen {
+  html[data-dore-theme] #header #logo {
+    box-sizing: border-box;
+    max-inline-size: calc(100% - 24px);
+    margin: 12px;
+    border-radius: 8px;
+    background: #fffaf0;
+  }
+
+  html[data-dore-theme] #header #logo a {
+    display: block;
+    padding: 9px 12px;
+  }
+
+  html[data-dore-theme] #header #logo img {
+    display: block;
+    inline-size: clamp(180px, 27vw, 320px);
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  html[data-dore-theme] #header #logo #logo-env.env-prd,
+  .dore-advanced-title {
+    display: none;
+  }
+
+  html[data-dore-look="minimal"] #dore-yes-workspace nav[hidden] {
+    display: none;
+  }
+
+  html[data-dore-look="minimal"] #dore-yes-workspace:has(nav[hidden]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  html[data-dore-theme][data-dore-look] #searchClassesContextMenuItem .contextItemBody {
+    position: relative;
+  }
+
+  html[data-dore-theme][data-dore-look] #searchClassesContextMenuItem .contextItemBody img {
+    width: 22px;
+    height: 22px;
+    opacity: 0;
+  }
+
+  html[data-dore-theme][data-dore-look] #searchClassesContextMenuItem .contextItemBody::before,
+  html[data-dore-theme][data-dore-look] #searchClassesContextMenuItem .contextItemBody::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    box-sizing: border-box;
+    color: var(--dore-link);
+    pointer-events: none;
+  }
+
+  html[data-dore-theme][data-dore-look] #searchClassesContextMenuItem .contextItemBody::before {
+    width: 13px;
+    height: 13px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    transform: translate(-8px, -9px);
+  }
+
+  html[data-dore-theme][data-dore-look] #searchClassesContextMenuItem .contextItemBody::after {
+    width: 7px;
+    border-top: 2px solid currentColor;
+    transform: translate(2px, 1px) rotate(45deg);
+    transform-origin: left center;
+  }
+
+  html[data-dore-look="minimal"] #content {
+    --dore-search-control-height: 44px;
+    --dore-search-radius: 9px;
+  }
+
+  html[data-dore-look="minimal"] #content h1:has(+ #searchClassInput) {
+    clear: both;
+    padding-block-start: 12px;
+  }
+
+  html[data-dore-look="minimal"] #searchClassInput {
+    position: relative;
+    display: block;
+    margin: 0 0 12px;
+    inline-size: min(100%, 720px, calc(100vw - 48px));
+  }
+
+  html[data-dore-look="minimal"] #searchClassInput :is(tbody, td) {
+    display: contents;
+  }
+
+  html[data-dore-look="minimal"] #searchClassInput tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  html[data-dore-look="minimal"] #searchClassInput :is(#readyElement, #loadingElement) {
+    position: absolute;
+    inset-block-start: calc((var(--dore-search-control-height) - 16px) / 2);
+    inset-inline-start: 12px;
+    inline-size: 16px;
+    block-size: 16px;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  html[data-dore-look="minimal"] #searchClassInput #readyElement {
+    display: none !important;
+  }
+
+  html[data-dore-look="minimal"] #searchClassInput #searchClassSectionsInput {
+    box-sizing: border-box;
+    inline-size: 100% !important;
+    min-inline-size: 0;
+    block-size: var(--dore-search-control-height);
+    padding-inline: 36px 12px;
+    border-radius: var(--dore-search-radius);
+    font: inherit !important;
+  }
+
+  html[data-dore-look="minimal"] #searchClassInput tr::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 16px;
+    inset-inline-start: 14px;
+    box-sizing: border-box;
+    inline-size: 10px;
+    block-size: 10px;
+    border: 1.5px solid var(--dore-link);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  html[data-dore-look="minimal"] #searchClassInput tr::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 25px;
+    inset-inline-start: 22px;
+    inline-size: 5px;
+    border-block-start: 1.5px solid var(--dore-link);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  html[data-dore-look="minimal"] #searchClassInput:has(#readyElement[style*="none"]) tr::before,
+  html[data-dore-look="minimal"] #searchClassInput:has(#readyElement[style*="none"]) tr::after {
+    visibility: hidden;
+  }
+
+  html[data-dore-look="minimal"] :is(#searchClassInput, #advancedSearchContainer #buttons) :is(.yui-button, .first-child) {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  html[data-dore-look="minimal"] :is(#searchClassInput, #advancedSearchContainer #buttons) .yui-button {
+    block-size: var(--dore-search-control-height);
+  }
+
+  html[data-dore-look="minimal"] #content :is(button#searchClassesButton, #searchClassesButton-button,
+    #advancedSearchLink, #rmp-planner-import, #advancedSearchContainer #buttons button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    block-size: var(--dore-search-control-height);
+    min-block-size: var(--dore-search-control-height);
+    margin: 0;
+    border: 1px solid var(--dore-rule);
+    border-radius: var(--dore-search-radius);
+    padding: 0 13px;
+    background: var(--dore-surface);
+    color: var(--dore-text) !important;
+    line-height: 1.2;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  html[data-dore-look="minimal"] #content :is(button#searchClassesButton, #searchClassesButton-button,
+    button#advancedSearchClassesSubmit, #advancedSearchClassesSubmit-button) {
+    border-color: transparent;
+    background: var(--dore-selected, var(--dore-link)) !important;
+    color: var(--dore-selected-text, var(--dore-surface)) !important;
+  }
+
+  html[data-dore-look="minimal"] #content :is(button#searchClassesButton, #searchClassesButton-button,
+    #advancedSearchLink, #rmp-planner-import, #advancedSearchContainer #buttons button):hover:not(:disabled) {
+    box-shadow: inset 0 0 0 100px color-mix(in srgb, currentColor 8%, transparent);
+  }
+
+  html[data-dore-look="minimal"] #content :is(#searchClassInput, #advancedSearchContainer, .rmp-planner-toolbar)
+    :is(input, button, select, a):focus-visible {
+    outline: 2px solid var(--dore-link);
+    outline-offset: 2px;
+  }
+
+  html[data-dore-look] #advancedSearchContainer {
+    container: dore-advanced / inline-size;
+    box-sizing: border-box;
+    width: min(100%, 1140px, calc(100vw - 48px));
+    height: auto !important;
+    margin-block: 12px 16px;
+    padding: clamp(12px, 2.5vw, 24px);
+    border: 1px solid var(--dore-rule);
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  html[data-dore-look] .dore-advanced-title {
+    display: block;
+    margin: 0 0 14px;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  html[data-dore-look] #advancedSearchOptions {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  html[data-dore-look] #advancedSearchBaseCriteria {
+    display: contents;
+  }
+
+  html[data-dore-look] :is(#advancedSearchBaseCriteria, #advancedSearchOptions) > :is(.section, .widesection, :has(> .checkboxTable)) {
+    min-inline-size: 0;
+    float: none;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 9px;
+    background: var(--dore-alternate);
+  }
+
+  html[data-dore-look] #advancedSearchBaseCriteria > .section { grid-column: span 2; }
+  html[data-dore-look] #advancedSearchOptions > .widesection { grid-column: span 3; }
+
+  html[data-dore-look] :is(#advancedSearchBaseCriteria, #advancedSearchOptions) > :is(:has(> .checkboxTable), #buttons) {
+    grid-column: 1 / -1;
+  }
+
+  html[data-dore-look] :is(#advancedSearchBaseCriteria, #advancedSearchOptions) > .clear { display: none; }
+
+  html[data-dore-look] :is(#advancedSearchBaseCriteria, #advancedSearchOptions) > :is(.section, .widesection) > table,
+  html[data-dore-look] :is(#advancedSearchBaseCriteria, #advancedSearchOptions) > :is(.section, .widesection) > table > tbody,
+  html[data-dore-look] :is(#advancedSearchBaseCriteria, #advancedSearchOptions) > :is(.section, .widesection) > table > tbody > tr {
+    display: grid;
+    min-inline-size: 0;
+    gap: 3px;
+  }
+
+  html[data-dore-look] :is(#advancedSearchBaseCriteria, #advancedSearchOptions) > :is(.section, .widesection) > table > tbody {
+    row-gap: 10px;
+  }
+
+  html[data-dore-look] #advancedSearchContainer :is(.label, .widelabel) {
+    width: auto;
+    padding: 0;
+    color: var(--dore-text);
+    text-align: start;
+  }
+
+  html[data-dore-look] #advancedSearchContainer :is(.label, .widelabel):empty {
+    display: none;
+  }
+
+  html[data-dore-look] #advancedSearchContainer :is(input[type="text"], select, .multiSelectButton) {
+    box-sizing: border-box;
+    inline-size: 100% !important;
+    min-block-size: 36px;
+    margin: 0 !important;
+    border: 1px solid var(--dore-rule);
+    border-radius: 7px;
+    padding-inline: 8px;
+    background: var(--dore-surface);
+    color: var(--dore-text);
+    font: inherit;
+  }
+
+  html[data-dore-look] #advancedSearchContainer .multiSelectButton {
+    display: inline-flex;
+    align-items: stretch;
+    block-size: 36px !important;
+    padding: 0 !important;
+    border: 1px solid var(--dore-rule) !important;
+    background: var(--dore-surface) !important;
+  }
+
+  html[data-dore-look] #advancedSearchContainer .multiSelectButton :is(span, button) {
+    color: var(--dore-text);
+  }
+
+  html[data-dore-look] #advancedSearchContainer .multiSelectButton button {
+    inline-size: 100%;
+    min-block-size: 0;
+    padding-inline: 8px 22px;
+    font: inherit;
+    text-overflow: ellipsis;
+  }
+
+  html[data-dore-look] #advancedSearchContainer input[type="checkbox"] {
+    accent-color: var(--dore-link);
+  }
+
+  html[data-dore-look] #advancedSearchContainer .checkboxTable tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  html[data-dore-look] #advancedSearchContainer #meetingDays {
+    text-align: start;
+  }
+
+  html[data-dore-look] #advancedSearchContainer :is(.multiSelect, .multiSelectOptionsScroller, .multiSelectOptions) {
+    background: var(--dore-surface) !important;
+    color: var(--dore-text);
+    border-color: var(--dore-rule);
+  }
+
+  html[data-dore-look] #advancedSearchContainer #buttons {
+    display: flex;
+    justify-content: end;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 0 0;
+    border-block-start: 1px solid var(--dore-rule);
+  }
+
+  @container dore-advanced (max-width: 780px) {
+    html[data-dore-look] :is(#advancedSearchBaseCriteria, #advancedSearchOptions) > :is(.section, .widesection) {
+      grid-column: span 3;
+    }
+  }
+
+  @container dore-advanced (max-width: 630px) {
+    html[data-dore-look] :is(#advancedSearchBaseCriteria, #advancedSearchOptions) > :is(.section, .widesection) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 570px) {
+    html[data-dore-look="minimal"] #searchClassInput tr {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    html[data-dore-look="minimal"] #searchClassInput #advancedSearchLink {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+}
+
+
+@media screen {
+  html[data-dore-theme][data-dore-look] #carousel .carouselPanelHeader:has(#enrolledCheckBox) {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    height: auto;
+    margin-block-end: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--dore-rule);
+    border-radius: 12px;
+    background: var(--dore-surface);
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .carouselPanelHeader:has(#enrolledCheckBox) h1 {
+    margin: 0 4px 0 0;
+    padding: 0;
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .carouselPanelHeader:has(#enrolledCheckBox) > .clear {
+    display: none;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .carouselPanelHeader:has(.yui-pg-container):not(:has(#enrolledCheckBox)) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .carouselPanelHeader:has(.yui-pg-container):not(:has(#enrolledCheckBox)) h1 {
+    margin: 0;
+    padding: 0;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .carouselPanelHeader .yui-pg-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .carouselPanelHeader .yui-pg-container a:is(.yui-pg-previous, .yui-pg-next) {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    float: none;
+    box-sizing: border-box;
+    inline-size: 36px;
+    block-size: 36px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--dore-rule);
+    border-radius: 8px;
+    background: var(--dore-surface);
+    color: var(--dore-link) !important;
+    font-size: 0;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .yui-pg-container a:is(.yui-pg-previous, .yui-pg-next):hover {
+    background: var(--dore-hover);
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .yui-pg-container a:is(.yui-pg-previous, .yui-pg-next):focus-visible {
+    outline: 2px solid var(--dore-link);
+    outline-offset: 2px;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .yui-pg-container a:is(.yui-pg-previous, .yui-pg-next)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    inline-size: 8px;
+    block-size: 8px;
+    border-block-start: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    transform: translateX(-1px) rotate(45deg);
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .yui-pg-container a.yui-pg-previous::before {
+    transform: translateX(1px) rotate(-135deg);
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .carouselPanelHeader:has(#enrolledCheckBox) input[type="checkbox"] {
+    accent-color: var(--dore-link);
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .carouselPanelHeader
+    :is(#enrolledCheckBox, #waitlistedCheckBox, #droppedCheckBox) {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 36px;
+    margin: 0;
+    border: 1px solid var(--dore-rule) !important;
+    border-radius: 8px;
+    background: var(--dore-alternate) !important;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .carouselPanelHeader
+    :is(#enrolledCheckBox, #waitlistedCheckBox, #droppedCheckBox)
+    :is(button, .first-child) {
+    margin: 0;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel .carouselPanelHeader:has(#enrolledCheckBox)
+    :is(button, a):focus-visible {
+    outline: 2px solid var(--dore-link);
+    outline-offset: 2px;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox)) .carouselPanelBody {
+    box-sizing: border-box;
+    max-inline-size: calc(100vw - 48px);
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox)) table.classTable {
+    inline-size: 100% !important;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox)) .classTableShim > td {
+    /* YES uses these empty cells to give the original desktop table fixed column widths. */
+    inline-size: auto !important;
+    min-inline-size: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    line-height: 0;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox)) .classTableShim > td > img {
+    display: none;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox)) .classTable .classRow > td {
+    min-inline-size: 0;
+    padding-inline: clamp(3px, .65vw, 8px);
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox)) .classTable td.classActions {
+    min-inline-size: 36px;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox)) .classTable td.classHeader {
+    padding: 0;
+    border: 0 !important;
+    border-radius: 8px 8px 0 0;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox)) .classHeaderRounded {
+    border-radius: inherit;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox)) .classHeader b.niftycorners {
+    display: none;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox)) .classTable tr:has(> .classHeader) + tr > td {
+    border-block-start: 0 !important;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox))
+    .classTable > tbody > tr:not(.classRow, .classTableShim) > td:not(.classHeader) {
+    inline-size: auto !important;
+    min-inline-size: 0 !important;
+    padding: 7px 10px 9px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    border-block-start: 0 !important;
+    color: var(--dore-label) !important;
+    font-size: .875rem;
+    line-height: 1.45;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox))
+    .classTable > tbody > tr.classRow:not(.even) + tr:not(.classRow) > td:not(.classHeader) {
+    background: var(--dore-surface) !important;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox))
+    .classTable > tbody > tr:not(.classRow, .classTableShim) > td:not(.classHeader) :is(span, i, em, a) {
+    white-space: inherit !important;
+    overflow-wrap: inherit;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox))
+    .classTable > tbody > tr:not(.classRow) > td:not(.classHeader) :is(.enrollmentInfo, i, em) {
+    font-style: normal;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox))
+    .classTable > tbody > tr:last-child:not(.classTableShim) > td:first-child {
+    border-end-start-radius: 8px;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel li:has(:where(#enrolledCheckBox))
+    .classTable > tbody > tr:last-child:not(.classTableShim) > td:last-child {
+    border-end-end-radius: 8px;
+  }
+}
+
+
+@media screen {
+  html[data-dore-palette] :is(#header, #subheader) > b.niftycorners {
+    display: none;
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader {
+    position: relative;
+    z-index: 5;
+    background: var(--dore-canvas);
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader .menuBarContainer {
+    box-sizing: border-box;
+    padding: 4px 12px 8px;
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar {
+    box-sizing: border-box;
+    height: auto;
+    min-inline-size: max-content;
+    padding: 4px;
+    border: 1px solid var(--dore-rule);
+    border-radius: 13px;
+    background: var(--dore-surface);
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar > .bd > ul {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar > .bd > ul::after {
+    display: none;
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar > .bd > ul > li {
+    float: none;
+    display: block;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar > .bd > ul > li ~ li {
+    border-inline-start: 1px solid color-mix(in srgb, var(--dore-rule) 52%, var(--dore-surface));
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar > .bd > ul > :nth-child(1 of .lastitem) {
+    margin-inline-start: auto;
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar > .bd > ul > li > a {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 40px;
+    padding: 7px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--dore-text);
+    font: 650 13px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    white-space: nowrap;
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar > .bd > ul > li > a:hover,
+  html[data-dore-look][data-dore-palette] #subheader #menuBar > .bd > ul > .yuimenubaritem-selected > a {
+    background: color-mix(in srgb, var(--dore-link) 10%, var(--dore-surface));
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar > .bd > ul > li > a[aria-current="page"] {
+    background: var(--dore-link);
+    color: var(--dore-surface);
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar a:focus-visible {
+    outline: 2px solid var(--dore-link);
+    outline-offset: 1px;
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar :is(.yuimenu, .yuimenu .bd) {
+    background: var(--dore-surface);
+    border-color: var(--dore-rule);
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar .yuimenu a {
+    color: var(--dore-text);
+  }
+
+  html[data-dore-look][data-dore-palette] #subheader #menuBar .yuimenu :is(a:hover, .yuimenuitem-selected a) {
+    background: color-mix(in srgb, var(--dore-link) 10%, var(--dore-surface));
+    color: var(--dore-text);
+  }
+
+  html[data-dore-look][data-dore-palette] #menuBar li:has(> #applications_menu) {
+    position: relative;
+  }
+
+  html[data-dore-look][data-dore-palette] #menuBar li > #applications_menu {
+    inset-block-start: 100% !important;
+    inset-inline: auto 0 !important;
+  }
+
+  html[data-dore-look][data-dore-palette] {
+    --dore-menu-radius: 12px;
+    --dore-menu-inset: 6px;
+    --dore-menu-row-radius: 6px;
+    --dore-menu-max-height: min(28rem, 55dvh);
+    --dore-menu-hover: color-mix(in srgb, var(--dore-link) 10%, var(--dore-surface));
+  }
+
+  html[data-dore-look][data-dore-palette] :is(#menuBar .yuimenu, #menuBar #applications_menu),
+  html[data-dore-theme][data-dore-look] :is(.multiSelect, .yui-button-menu, #enrollmentDatesContainer) {
+    box-sizing: border-box;
+    border: 1px solid var(--dore-rule);
+    border-radius: var(--dore-menu-radius);
+    background: var(--dore-surface);
+    color: var(--dore-text);
+  }
+
+  html[data-dore-look][data-dore-palette] #menuBar #applications_menu {
+    inline-size: min(17rem, calc(100vw - 24px)) !important;
+    padding: 0;
+  }
+
+  html[data-dore-look][data-dore-palette] #menuBar .yuimenu > .bd,
+  html[data-dore-theme][data-dore-look] .yui-button-menu > .bd,
+  html[data-dore-theme][data-dore-look] .multiSelect .multiSelectOptionsScroller {
+    box-sizing: border-box;
+    max-block-size: var(--dore-menu-max-height);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--dore-menu-inset);
+    border: 0;
+    border-radius: inherit;
+    background: var(--dore-surface);
+  }
+
+  html[data-dore-look][data-dore-palette] #menuBar .yuimenu .bd ul,
+  html[data-dore-theme][data-dore-look] .yui-button-menu .bd ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  html[data-dore-look][data-dore-palette] #menuBar .yuimenu li,
+  html[data-dore-theme][data-dore-look] .yui-button-menu li {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  html[data-dore-look][data-dore-palette] #menuBar .yuimenu .bd li > a,
+  html[data-dore-theme][data-dore-look] .yui-button-menu .bd li > a,
+  html[data-dore-theme][data-dore-look] .multiSelect .multiSelectOptionContainer {
+    box-sizing: border-box;
+    display: block;
+    max-inline-size: 100%;
+    padding: 7px 8px;
+    border: 0;
+    border-radius: var(--dore-menu-row-radius);
+    color: var(--dore-text);
+    font-size: 13px;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-look][data-dore-palette] #menuBar .yuimenu .bd li > a:focus-visible,
+  html[data-dore-theme][data-dore-look] .yui-button-menu li > a:focus-visible {
+    outline: 2px solid var(--dore-link);
+    outline-offset: -2px;
+  }
+
+  html[data-dore-look][data-dore-palette] #menuBar .yuimenu .bd h6.linksHeaderLabel {
+    margin: 4px 0;
+    padding: 7px 8px 4px;
+    border-color: var(--dore-rule);
+    color: color-mix(in srgb, var(--dore-text) 78%, var(--dore-surface));
+    font: 650 13px/1.35 system-ui, sans-serif;
+  }
+}
+
+
+@media screen {
+  html[data-dore-theme][data-dore-look] :is(.multiSelect, .yui-button-menu) {
+    max-inline-size: calc(100vw - 24px);
+  }
+
+  html[data-dore-theme][data-dore-look] .yui-button-menu :is(li > a:hover, .yuimenuitem-selected > a) {
+    background: var(--dore-menu-hover);
+    color: var(--dore-text);
+  }
+
+  html[data-dore-theme][data-dore-look] .multiSelect .multiSelectOptionContainer {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    background: transparent;
+  }
+
+  html[data-dore-theme][data-dore-look] .multiSelect .multiSelectOptionContainer:is(:hover, :focus-within) {
+    margin: 0;
+    padding-inline-start: 8px;
+    background: var(--dore-menu-hover);
+    color: var(--dore-text);
+  }
+
+  html[data-dore-theme][data-dore-look] .multiSelect .multiSelectOptionLabel {
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--dore-text);
+    font: inherit;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-dore-theme][data-dore-look] .multiSelect .multiSelectOption {
+    flex: none;
+    align-self: center;
+    accent-color: var(--dore-link);
+  }
+
+  html[data-dore-theme][data-dore-look] .multiSelect .selectLink a {
+    color: var(--dore-link);
+  }
+
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    html[data-dore-theme][data-dore-look] select:not([multiple], [size]:not([size="1"])),
+    html[data-dore-theme][data-dore-look] select:not([multiple], [size]:not([size="1"]))::picker(select) {
+      appearance: base-select;
+    }
+
+    html[data-dore-theme][data-dore-look] select::picker(select) {
+      box-sizing: border-box;
+      max-inline-size: calc(100vw - 24px);
+      max-block-size: var(--dore-menu-max-height);
+      margin-block: 3px;
+      padding: var(--dore-menu-inset);
+      border: 1px solid var(--dore-rule);
+      border-radius: var(--dore-menu-radius);
+      background: var(--dore-surface);
+      color: var(--dore-text);
+      overscroll-behavior: contain;
+    }
+
+    html[data-dore-theme][data-dore-look] select:not([multiple], [size]:not([size="1"])) option {
+      min-block-size: 32px;
+      padding: 7px 8px;
+      border-radius: var(--dore-menu-row-radius);
+      color: var(--dore-text);
+      font-size: 13px;
+      line-height: 1.35;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    html[data-dore-theme][data-dore-look] select:not([multiple], [size]:not([size="1"]))
+      option:not(:disabled):is(:hover, :focus-visible, :checked) {
+      background: var(--dore-menu-hover);
+    }
+
+    html[data-dore-theme][data-dore-look] select:not([multiple], [size]:not([size="1"])) option:disabled {
+      color: var(--dore-label);
+    }
+  }
+}
+
+
+@media screen {
+  @supports (appearance: base-select) {
+    html[data-dore-theme][data-dore-look] #termSessionMenu :is(#selectedTerm, #selectedSession) {
+      align-items: center;
+      line-height: 1.25;
+    }
+  }
+
+  html[data-dore-theme][data-dore-look] #content .classAvailability a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-sizing: border-box;
+    width: auto;
+    min-block-size: 24px;
+    height: auto;
+    margin: 0;
+    padding: 3px 6px;
+    border: 1px solid var(--dore-rule);
+    border-radius: 6px;
+    background: var(--dore-alternate) !important;
+    color: var(--dore-text) !important;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  html[data-dore-theme][data-dore-look] #content .classAvailability a:hover {
+    background: var(--dore-hover) !important;
+  }
+
+  html[data-dore-theme][data-dore-look] #content .classAvailability a:focus-visible {
+    outline: 2px solid var(--dore-link);
+    outline-offset: 2px;
+  }
+
+  html[data-dore-theme][data-dore-look] .classAvailability :is(a.availableStatus, a.waitlistStatus, a.closedStatus, a.cancelledStatus)::before,
+  html[data-dore-theme][data-dore-look] .classAvailability:is(.availableStatus, .waitlistStatus, .closedStatus, .cancelledStatus) a::before {
+    content: "";
+    flex: none;
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--dore-enrolled, #318253);
+  }
+
+  html[data-dore-theme][data-dore-look] .classAvailability a.waitlistStatus::before,
+  html[data-dore-theme][data-dore-look] .classAvailability.waitlistStatus a::before {
+    border-radius: 0;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: var(--dore-waiting, #946514);
+  }
+
+  html[data-dore-theme][data-dore-look] .classAvailability a:is(.closedStatus, .cancelledStatus)::before,
+  html[data-dore-theme][data-dore-look] .classAvailability:is(.closedStatus, .cancelledStatus) a::before {
+    border-radius: 2px;
+    background: var(--dore-label);
+  }
+
+  html[data-dore-theme][data-dore-look] :is(
+    .yui-panel-container:is(#classSectionDetailDialog, #courseDetailDialog),
+    .yui-panel-container:has(:is(#classSectionDetailDialog, #courseDetailDialog))
+  ) {
+    /* The native dialog positions itself using its original width. */
+    position: fixed !important;
+    inset: 0 !important;
+    box-sizing: border-box;
+    inline-size: min(70rem, calc(100vw - 32px)) !important;
+    block-size: fit-content !important;
+    margin: auto !important;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(
+    .yui-panel-container:is(#classSectionDetailDialog, #courseDetailDialog),
+    .yui-panel-container:has(:is(#classSectionDetailDialog, #courseDetailDialog))
+  ) > .yui-panel {
+    inline-size: 100% !important;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(
+    #classSectionDetailDialog, #courseDetailDialog,
+    :is(#classSectionDetailDialog, #courseDetailDialog) > .yui-panel,
+    .yui-panel:has(:is(#classSectionDetailDialog, #courseDetailDialog))
+  ) {
+    box-sizing: border-box;
+    border-radius: 14px;
+    background: var(--dore-surface) !important;
+    color: var(--dore-text);
+    font: 400 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(
+    .yui-panel:is(#classSectionDetailDialog, #courseDetailDialog),
+    :is(#classSectionDetailDialog, #courseDetailDialog) > .yui-panel,
+    .yui-panel:has(:is(#classSectionDetailDialog, #courseDetailDialog))
+  ) {
+    border: 1px solid var(--dore-rule);
+  }
+
+  html[data-dore-theme][data-dore-look] :is(
+    #classSectionDetailDialog, #courseDetailDialog,
+    :is(#classSectionDetailDialog, #courseDetailDialog) > .yui-panel,
+    .yui-panel:has(:is(#classSectionDetailDialog, #courseDetailDialog))
+  ) > :is(.bd, .hd, .ft) {
+    box-sizing: border-box;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: inherit;
+    background: var(--dore-surface) !important;
+    color: var(--dore-text);
+  }
+
+  html[data-dore-theme][data-dore-look] :is(
+    #classSectionDetailDialog, #courseDetailDialog,
+    :is(#classSectionDetailDialog, #courseDetailDialog) > .yui-panel,
+    .yui-panel:has(:is(#classSectionDetailDialog, #courseDetailDialog))
+  ) > .bd {
+    max-block-size: calc(100dvh - 84px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#classSectionDetailDialog, #courseDetailDialog) .dialogPanel {
+    background: var(--dore-surface) !important;
+    font: inherit;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#classSectionDetailDialog, #courseDetailDialog) h1 {
+    margin: 0 0 3px;
+    padding: 0;
+    color: var(--dore-text) !important;
+    font: 700 25px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -.02em;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#classSectionDetailDialog, #courseDetailDialog) .classNumber {
+    margin: 0 0 8px;
+    color: var(--dore-label);
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#classSectionDetailDialog, #courseDetailDialog) .detailHeader {
+    margin: 0;
+    padding: 6px 0 4px;
+    color: var(--dore-text);
+    font: 650 16px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#classSectionDetailDialog, #courseDetailDialog) .detailPanel {
+    box-sizing: border-box;
+    margin: 0 0 6px;
+    padding: 8px 10px;
+    overflow-x: auto;
+    border: 1px solid var(--dore-rule);
+    border-radius: 8px;
+    background: var(--dore-alternate) !important;
+    color: var(--dore-text);
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#classSectionDetailDialog, #courseDetailDialog) :is(td, th, .label) {
+    border-color: var(--dore-rule);
+    color: var(--dore-text);
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#classSectionDetailDialog, #courseDetailDialog) .detailPanel th {
+    padding: 5px 7px;
+    background: var(--dore-surface) !important;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#classSectionDetailDialog, #courseDetailDialog) a {
+    color: var(--dore-link) !important;
+  }
+
+  html[data-dore-theme][data-dore-look] #classSectionDetailDialog {
+    --dore-availability-width: clamp(190px, 22%, 226px);
+  }
+
+  html[data-dore-theme][data-dore-look] #classSectionDetailDialog #mainSection {
+    width: calc(100% - var(--dore-availability-width) - 14px);
+  }
+
+  html[data-dore-theme][data-dore-look] #classSectionDetailDialog #rightSection {
+    width: var(--dore-availability-width);
+  }
+
+  html[data-dore-theme][data-dore-look] #classSectionDetailDialog .availabilityNameValueTable {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[data-dore-theme][data-dore-look] #classSectionDetailDialog .availabilityNameValueTable td.label {
+    width: auto;
+    text-align: start;
+  }
+
+  html[data-dore-theme][data-dore-look] #classSectionDetailDialog .availabilityNameValueTable td:not(.label):not([colspan]) {
+    text-align: end;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#classSectionDetailDialog, #courseDetailDialog) .detailPanel table:has(th) {
+    width: 100%;
+    border-spacing: 0;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(#classSectionDetailDialog, #courseDetailDialog) .detailPanel table:has(th) td {
+    padding: 5px 7px;
+  }
+
+  html[data-dore-theme][data-dore-look] #courseDetailDialog :is(#mainSection, #rightSection) { width: 49%; }
+
+  html[data-dore-theme][data-dore-look] :is(
+    #classSectionDetailDialog, #courseDetailDialog,
+    :is(#classSectionDetailDialog, #courseDetailDialog) > .yui-panel,
+    .yui-panel:has(:is(#classSectionDetailDialog, #courseDetailDialog))
+  ) :is(.yui-button, .yui-button .first-child) {
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(
+    #classSectionDetailDialog, #courseDetailDialog,
+    :is(#classSectionDetailDialog, #courseDetailDialog) > .yui-panel,
+    .yui-panel:has(:is(#classSectionDetailDialog, #courseDetailDialog))
+  ) button {
+    min-block-size: 36px;
+    padding-inline: 14px;
+    border: 1px solid var(--dore-rule);
+    border-radius: 8px;
+    background: var(--dore-alternate);
+    color: var(--dore-text);
+    font: inherit;
+    font-weight: 650;
+  }
+
+  html[data-dore-theme][data-dore-look] :is(
+    #classSectionDetailDialog, #courseDetailDialog,
+    :is(#classSectionDetailDialog, #courseDetailDialog) > .yui-panel,
+    .yui-panel:has(:is(#classSectionDetailDialog, #courseDetailDialog))
+  ) :is(a, button):focus-visible {
+    outline: 2px solid var(--dore-link);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 760px) {
+    html[data-dore-theme][data-dore-look] :is(#classSectionDetailDialog, #courseDetailDialog) :is(#mainSection, #rightSection) {
+      float: none;
+      width: 100%;
+    }
+  }
+}
+
+
+@media screen {
+  html[data-dore-theme][data-dore-look] .enrollmentMenuDiv .yui-button:has(button),
+  html[data-dore-theme][data-dore-look] .enrollmentMenuDiv .yui-button > .first-child {
+    display: inline-flex;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    vertical-align: middle;
+  }
+
+  html[data-dore-theme][data-dore-look] .enrollmentMenuDiv .yui-button button {
+    position: relative;
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--dore-rule);
+    border-radius: 8px;
+    background: var(--dore-surface);
+    color: var(--dore-link);
+    font-size: 0;
+  }
+
+  html[data-dore-theme][data-dore-look] .enrollmentMenuDiv .yui-button button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-1px) rotate(45deg);
+    pointer-events: none;
+  }
+
+  html[data-dore-theme][data-dore-look] .enrollmentMenuDiv .yui-button button:is(:hover, [aria-expanded="true"]) {
+    background: var(--dore-hover);
+  }
+
+  html[data-dore-theme][data-dore-look] .enrollmentMenuDiv .yui-button button:focus-visible {
+    outline: 2px solid var(--dore-link);
+    outline-offset: 2px;
+  }
+}
+
+
+
+@media screen {
+  html[data-dore-look] #content :is(.yui-button, .yui-button > .first-child):has([data-dore-cart-submit]) {
+    display: inline-flex;
+    align-items: center;
+    height: auto !important;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent !important;
+  }
+
+  html[data-dore-look] #content .button-group:has([data-dore-cart-submit]) {
+    height: auto;
+    overflow: visible;
+  }
+
+  html[data-dore-look] #content [data-dore-cart-submit] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 36px;
+    margin: 0;
+    padding: 5px 12px;
+    border: 1px solid var(--dore-control, var(--dore-rule));
+    border-radius: 8px;
+    background: var(--dore-card, var(--dore-surface)) !important;
+    color: var(--dore-ink, var(--dore-text)) !important;
+    font: 650 13px/1.2 var(--dore-body, system-ui, sans-serif);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  html[data-dore-look] #content [data-dore-cart-submit]:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--dore-tint, var(--dore-hover)) !important;
+  }
+
+  html[data-dore-look] #content [data-dore-cart-submit]:is(:disabled, [aria-disabled="true"]) {
+    color: var(--dore-muted, var(--dore-label)) !important;
+    cursor: default;
+  }
+
+  html[data-dore-look] #content [data-dore-cart-submit]:focus-visible {
+    outline: 2px solid var(--dore-link-ink, var(--dore-link));
+    outline-offset: 2px;
+  }
+
+  html[data-dore-custom-palette][data-dore-look="redesign"] #content .dore-redesign-title,
+  html[data-dore-custom-palette][data-dore-look="redesign"] :is(.dore-results-heading h2, .dore-catalog-header h1, .dore-catalog-results-heading),
+  html[data-dore-custom-palette][data-dore-look="redesign"] #carousel .carouselPanelHeader:has(#courseSearchInputTable) > h1 {
+    color: var(--dore-canvas-ink) !important;
+  }
+
+  html[data-dore-custom-palette] :is(.dore-results-heading .dore-redesign-muted, .dore-catalog-header p) {
+    color: var(--dore-canvas-muted);
+  }
+
+  html[data-dore-custom-palette] #content .dore-catalog-header a {
+    color: var(--dore-canvas-link) !important;
+  }
+
+  html[data-dore-custom-palette]:not([data-dore-look="redesign"]) #content:has(#searchCoursesInput) :is(h1, #catalogMessage) {
+    color: var(--dore-canvas-ink);
+  }
+
+  html[data-dore-custom-palette]:not([data-dore-look="redesign"]) #courseSearchResultTable .courseHeader {
+    background: var(--dore-heading);
+    color: var(--dore-heading-text);
+  }
+
+  html[data-dore-custom-palette]:not([data-dore-look="redesign"]) #courseSearchResultTable tr.classRow > td {
+    background: var(--dore-surface);
+    color: var(--dore-text);
+  }
+
+  html[data-dore-custom-palette]:not([data-dore-look="redesign"]) #courseSearchResultTable tr.classRow:nth-child(even of .classRow) > td {
+    background: var(--dore-alternate);
+  }
+}
+
+
+@media screen {
+  html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) {
+    table-layout: fixed;
+    margin-block: 8px 12px;
+    background: var(--dore-surface);
+  }
+
+  html[data-dore-look="minimal"] [data-dore-enrolled-columns] col:nth-child(1) { width: 3%; }
+  html[data-dore-look="minimal"] [data-dore-enrolled-columns] col:nth-child(2) { width: 5%; }
+  html[data-dore-look="minimal"] [data-dore-enrolled-columns] col:nth-child(3) { width: 7%; }
+  html[data-dore-look="minimal"] [data-dore-enrolled-columns] col:nth-child(4) { width: 9%; }
+  html[data-dore-look="minimal"] [data-dore-enrolled-columns] col:nth-child(5) { width: 5%; }
+  html[data-dore-look="minimal"] [data-dore-enrolled-columns] col:nth-child(6) { width: 6%; }
+  html[data-dore-look="minimal"] [data-dore-enrolled-columns] col:nth-child(7) { width: 13%; }
+  html[data-dore-look="minimal"] [data-dore-enrolled-columns] col:nth-child(8) { width: 21%; }
+  html[data-dore-look="minimal"] [data-dore-enrolled-columns] col:nth-child(9) { width: 26%; }
+  html[data-dore-look="minimal"] [data-dore-enrolled-columns] col:nth-child(10) { width: 5%; }
+
+  html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) .classTableShim { display: none; }
+
+  html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) .classRow > td {
+    padding: 7px clamp(3px, .6vw, 8px);
+    vertical-align: middle;
+  }
+
+  html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) .classRow > :is(:first-child, :nth-child(5)) {
+    text-align: center;
+  }
+
+  html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) td.classActions {
+    text-align: end;
+    white-space: nowrap !important;
+  }
+
+  html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns])
+    > tbody > tr:not(.classRow, .classTableShim) > td:not(.classHeader) {
+    padding: 6px 10px;
+  }
+
+  html[data-dore-look="minimal"] #content:has(#searchCoursesInput) :is(h1, #catalogMessage) {
+    color: var(--dore-canvas-ink, var(--dore-text));
+  }
+
+  html[data-dore-look="minimal"] #content:has(#searchCoursesInput) h1 {
+    font: 650 1.65rem/1.2 system-ui, sans-serif;
+  }
+
+  html[data-dore-look="minimal"] #catalogMessage {
+    width: auto;
+    max-width: 70ch;
+    margin-inline: 0;
+    font: 400 .875rem/1.45 system-ui, sans-serif;
+  }
+
+  html[data-dore-look="minimal"] #courseSearchInputTable {
+    width: min(100%, 630px);
+    margin: 8px 0;
+  }
+
+  html[data-dore-look="minimal"] #courseSearchInputTable tr {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px;
+  }
+
+  html[data-dore-look="minimal"] #courseSearchInputTable td { width: auto !important; min-width: 0; padding: 0; }
+  html[data-dore-look="minimal"] #courseSearchInputTable img { width: 18px; vertical-align: middle; }
+
+  html[data-dore-look="minimal"] #content #searchCoursesInput {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--dore-rule);
+    border-radius: 8px;
+    background: var(--dore-surface);
+    color: var(--dore-text);
+    font: 500 .9rem/1.25 system-ui, sans-serif !important;
+  }
+
+  html[data-dore-look="minimal"] :is(#courseSearchInputTable, #content:has(#scheduleCarousel)) .yui-button:has(button),
+  html[data-dore-look="minimal"] :is(#courseSearchInputTable, #content:has(#scheduleCarousel)) .yui-button:has(button) > .first-child {
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  html[data-dore-look="minimal"] #content :is(#courseSearchInputTable button, #scheduleCarousel .yui-button button) {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid var(--dore-rule);
+    border-radius: 8px;
+    background: var(--dore-surface);
+    color: var(--dore-text);
+    font: 650 .875rem/1.25 system-ui, sans-serif;
+  }
+
+  html[data-dore-look="minimal"] #content :is(#courseSearchInputTable button:enabled, #scheduleCarousel .yui-button button:enabled):hover {
+    background: var(--dore-hover);
+  }
+
+  html[data-dore-look="minimal"] #content :is(#courseSearchInputTable button, #scheduleCarousel .yui-button button):disabled {
+    background: var(--dore-alternate);
+    color: var(--dore-label);
+  }
+
+  html[data-dore-look="minimal"] #searchCoursesResults {
+    max-width: min(100%, calc(100vw - 32px));
+    overflow-x: auto;
+  }
+
+  html[data-dore-look="minimal"] #courseSearchResultTable {
+    width: 100%;
+    min-width: 620px;
+    border: 1px solid var(--dore-rule);
+    border-radius: 8px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: clip;
+    background: var(--dore-surface);
+  }
+
+  html[data-dore-look="minimal"] #courseSearchResultTable th.courseHeader {
+    min-width: 0 !important;
+    padding: 7px 8px;
+    background: var(--dore-heading);
+    color: var(--dore-heading-text);
+    font: 650 .8rem/1.25 system-ui, sans-serif;
+    text-align: start;
+  }
+
+  html[data-dore-look="minimal"] #content #courseSearchResultTable th.courseHeader a {
+    color: inherit !important;
+    font: inherit;
+  }
+
+  html[data-dore-look="minimal"] #courseSearchResultTable tr.classRow > td {
+    padding: 7px 8px;
+    border-top: 1px solid var(--dore-rule);
+    background: var(--dore-surface);
+    color: var(--dore-text);
+    font-size: .85rem;
+    line-height: 1.35;
+  }
+
+  html[data-dore-look="minimal"] #courseSearchResultTable tr.classRow:nth-child(even of .classRow) > td {
+    background: var(--dore-alternate);
+  }
+
+  html[data-dore-look="minimal"] #courseSearchResultTable tr.classRow:is(:hover, :focus-within) > td {
+    background: var(--dore-hover);
+  }
+
+  html[data-dore-look="minimal"] #courseSearchResultTable .catalogNumberContainer { display: inline; padding: 0; }
+
+  html[data-dore-look="minimal"] #mainContextMenu:has(#plannerCount) {
+    display: flex;
+    align-items: stretch;
+    padding: 0 4px;
+  }
+
+  html[data-dore-look="minimal"] #mainContextMenu:has(#plannerCount) > .contextMenuItem {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  html[data-dore-look="minimal"] #mainContextMenu:has(#plannerCount) > .contextMenuItem:is(:hover, :focus-within) {
+    background: var(--dore-hover);
+  }
+
+  html[data-dore-look="minimal"] #mainContextMenu #plannerCount { color: var(--dore-link) !important; }
+
+  html[data-dore-look="minimal"] #content:has(#scheduleCarousel) :is(h1, h2) {
+    color: var(--dore-canvas-ink, var(--dore-text));
+    font-family: system-ui, sans-serif;
+    font-weight: 650;
+  }
+
+  html[data-dore-look="minimal"] #scheduleCarousel {
+    box-sizing: border-box;
+    max-width: min(100%, calc(100vw - 32px));
+    overflow-x: auto;
+  }
+
+  html[data-dore-look="minimal"] #content:has(#scheduleCarousel) :is(#calendarView, #listView) {
+    box-sizing: border-box;
+    padding: 6px 10px;
+    border: 1px solid var(--dore-rule);
+    border-radius: 8px;
+    background: var(--dore-surface);
+    color: var(--dore-text);
+    font: 650 .875rem/1.25 system-ui, sans-serif;
+    text-transform: none;
+  }
+
+  html[data-dore-look="minimal"] #content:has(#scheduleCarousel) :is(#calendarView, #listView):is(:hover, :focus-within) {
+    background: var(--dore-hover);
+  }
+
+  html[data-dore-look="minimal"] :is(.scheduleTable, #scheduleRandomMeetingPatterns) {
+    background: var(--dore-surface);
+    color: var(--dore-text);
+  }
+
+  html[data-dore-look="minimal"] :is(.scheduleTable, #scheduleRandomMeetingPatterns) td {
+    border-color: var(--dore-rule);
+    border-style: solid;
+  }
+
+  html[data-dore-look="minimal"] .scheduleTable :is(.dayLabel, .timeLabel),
+  html[data-dore-look="minimal"] #scheduleRandomMeetingPatterns .meetingPatternsHeader {
+    background: var(--dore-alternate);
+    color: var(--dore-text);
+    font: 650 .85rem/1.25 system-ui, sans-serif;
+  }
+
+  html[data-dore-look="minimal"] #scheduleCarousel table.classTable {
+    border: 1px solid var(--dore-rule);
+    border-radius: 8px;
+    border-spacing: 0;
+    background: var(--dore-surface);
+  }
+
+  html[data-dore-look="minimal"] #scheduleCarousel .classHeaderRounded {
+    padding: 6px 9px;
+    border-radius: 7px 7px 0 0;
+    background: var(--dore-alternate) !important;
+    color: var(--dore-text) !important;
+  }
+
+  html[data-dore-look="minimal"] #scheduleCarousel .classHeaderRounded b.niftycorners { display: none; }
+
+  html[data-dore-look="minimal"] #scheduleCarousel .classRow > td {
+    padding: 6px 8px;
+    background: var(--dore-surface);
+    color: var(--dore-text);
+  }
+
+  html[data-dore-look="minimal"] #scheduleCarousel .classRow:nth-child(even of .classRow) > td {
+    background: var(--dore-alternate);
+  }
+
+  html[data-dore-look="minimal"] #scheduleCarousel .event {
+    --dore-event-tone: var(--dore-link);
+    border-radius: 4px;
+    outline: 1px solid var(--dore-event-tone);
+    outline-offset: -1px;
+    background: color-mix(in srgb, var(--dore-event-tone) 14%, var(--dore-surface));
+    color: var(--dore-text);
+  }
+
+  html[data-dore-look="minimal"] #scheduleCarousel .eventEnrolled { --dore-event-tone: var(--dore-enrolled, #318253); }
+  html[data-dore-look="minimal"] #scheduleCarousel .eventWaiting {
+    --dore-event-tone: var(--dore-waiting, #946514);
+    outline: 2px dashed var(--dore-event-tone);
+    outline-offset: -2px;
+  }
+
+  html[data-dore-look="minimal"] #scheduleCarousel .eventSummaryDetails {
+    border: 1px solid var(--dore-rule);
+    border-radius: 8px;
+    background: var(--dore-surface);
+    color: var(--dore-text);
+  }
+
+  @media (max-width: 800px) {
+    html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]),
+    html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) > tbody,
+    html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) tr:not(.classRow, .classTableShim),
+    html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) tr:not(.classRow, .classTableShim) > td {
+      display: block;
+    }
+
+    html[data-dore-look="minimal"] [data-dore-enrolled-columns] { display: none; }
+
+    html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) tr.classRow:not([hidden]) {
+      display: grid;
+      grid-template-columns: 26px 27px minmax(0, 1fr) minmax(0, 1fr) minmax(44px, auto);
+      align-items: center;
+      padding-inline: 4px;
+    }
+
+    html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) tr.classRow > td {
+      display: block;
+      padding: 4px;
+    }
+
+    html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) tr.classRow > :nth-child(7) { grid-column: span 2; }
+    html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) tr.classRow > :nth-child(8) { grid-column: span 2; }
+    html[data-dore-look="minimal"] #carousel table.classTable:has(> [data-dore-enrolled-columns]) tr.classRow > :nth-child(9) { grid-column: 3 / span 2; }
+  }
+}
+
+
+@media screen {
+  html[data-dore-look="minimal"] #content :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable {
+    --dore-course-radius: 14px;
+    --dore-course-inner-radius: calc(var(--dore-course-radius) - 1px);
+    border-radius: var(--dore-course-radius);
+    background-clip: padding-box !important;
+  }
+
+  html[data-dore-look="minimal"] #content :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable :is(td.classHeader, .classHeaderRounded) {
+    border-radius: var(--dore-course-inner-radius) var(--dore-course-inner-radius) 0 0;
+    background-clip: padding-box !important;
+  }
+
+  html[data-dore-look="minimal"] #content :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable .classHeader b.niftycorners { display: none; }
+
+  html[data-dore-look="minimal"] #content :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable .classTableShim > td {
+    height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-size: 0;
+    line-height: 0;
+  }
+
+  html[data-dore-look="minimal"] #content :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable .classTableShim img {
+    height: 0 !important;
+    vertical-align: top;
+  }
+
+  html[data-dore-look="minimal"] #content :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable > tbody >
+    tr:nth-last-child(1 of tr:not(.classTableShim, [hidden], [style*="display: none"], [style*="display:none"])) {
+    border-end-start-radius: var(--dore-course-inner-radius);
+    border-end-end-radius: var(--dore-course-inner-radius);
+  }
+
+  html[data-dore-look="minimal"] #content :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable > tbody >
+    tr:nth-last-child(1 of tr:not(.classTableShim, [hidden], [style*="display: none"], [style*="display:none"])) > td:first-child {
+    border-end-start-radius: var(--dore-course-inner-radius);
+  }
+
+  html[data-dore-look="minimal"] #content :is(#searchClassSectionsResults, #StudentCartList_div, #carousel li:has(:where(#enrolledCheckBox))) table.classTable > tbody >
+    tr:nth-last-child(1 of tr:not(.classTableShim, [hidden], [style*="display: none"], [style*="display:none"])) > td:last-child {
+    border-end-end-radius: var(--dore-course-inner-radius);
+  }
+
+  html[data-dore-look="minimal"] [data-dore-minimal-status-source] { display: none; }
+
+  html[data-dore-look="minimal"] [data-dore-minimal-status] {
+    display: inline-grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    color: var(--dore-enrolled, #318253);
+    vertical-align: middle;
+  }
+
+  html[data-dore-look="minimal"] [data-dore-minimal-status="waiting"] {
+    color: var(--dore-waiting, #946514);
+  }
+
+  html[data-dore-look="redesign"] [data-dore-registration-cell="status"]:has(> .dore-registration-status:is([data-status="enrolled"], [data-status="waiting"])) img {
+    display: none;
+  }
+
+  html[data-dore-look="redesign"] .dore-registration-status:is([data-status="enrolled"], [data-status="waiting"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  html[data-dore-look="minimal"] [data-dore-minimal-status]::before,
+  html[data-dore-look="redesign"] .dore-registration-status:is([data-status="enrolled"], [data-status="waiting"])::before {
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    mask: var(--dore-enrollment-icon) center / contain no-repeat;
+    content: "";
+  }
+
+  html[data-dore-look="redesign"] .dore-registration-status:is([data-status="enrolled"], [data-status="waiting"])::before {
+    flex: none;
+    width: 15px;
+    height: 15px;
+  }
+
+  html[data-dore-look="minimal"] [data-dore-minimal-status="enrolled"],
+  html[data-dore-look="redesign"] .dore-registration-status[data-status="enrolled"] {
+    --dore-enrollment-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 10 4 4 8-9' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  html[data-dore-look="minimal"] [data-dore-minimal-status="waiting"],
+  html[data-dore-look="redesign"] .dore-registration-status[data-status="waiting"] {
+    --dore-enrollment-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M9 3.5a1.15 1.15 0 0 1 2 0l6.7 11.8a1.1 1.1 0 0 1-1 1.7H3.3a1.1 1.1 0 0 1-1-1.7L9 3.5ZM10 7.5v4' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='10' cy='14' r='.9'/%3E%3C/svg%3E");
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel :is(#enrolledCheckBox, #waitlistedCheckBox, #droppedCheckBox):not(input):has(button, [role="button"]) {
+    position: relative;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel :is(#enrolledCheckBox, #waitlistedCheckBox, #droppedCheckBox):not(input) :is(button, [role="button"]) {
+    padding-inline-start: 29px;
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel :is(#enrolledCheckBox, #waitlistedCheckBox, #droppedCheckBox):not(input):has(button, [role="button"])::before {
+    box-sizing: border-box;
+    position: absolute;
+    inset-inline-start: 9px;
+    inset-block-start: 50%;
+    inline-size: 14px;
+    block-size: 14px;
+    border: 1px solid var(--dore-control, var(--dore-label));
+    border-radius: 3px;
+    background: var(--dore-surface);
+    transform: translateY(-50%);
+    pointer-events: none;
+    content: "";
+  }
+
+  html[data-dore-theme][data-dore-look] #carousel :is(#enrolledCheckBox, #waitlistedCheckBox, #droppedCheckBox):is(.yui-checkbox-button-checked, .yui-button-checked, [aria-checked="true"], [aria-pressed="true"],
+    :has(input:checked, [aria-checked="true"], [aria-pressed="true"])):has(button, [role="button"])::after {
+    position: absolute;
+    inset-inline-start: 13px;
+    inset-block-start: calc(50% - 5px);
+    width: 4px;
+    height: 8px;
+    border: solid var(--dore-link);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+    content: "";
+  }
+
+  html[data-dore-look="minimal"] #content #carousel li:has(:where(#enrolledCheckBox))
+    :is(#bookNowIndicator .yui-button, #bookNowIndicator .yui-button > .first-child,
+      .yui-button:has([data-dore-minimal-drop]), .yui-button > .first-child:has([data-dore-minimal-drop])) {
+    display: inline-flex;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  html[data-dore-look="minimal"] #content #carousel li:has(:where(#enrolledCheckBox))
+    :is(#bookNowIndicator button, #bookNowIndicator input[type="button"], [data-dore-minimal-drop]) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 5px 10px;
+    border: 1px solid var(--dore-rule);
+    border-radius: 8px;
+    background: var(--dore-surface) !important;
+    color: var(--dore-text) !important;
+    font: 650 13px/1.25 system-ui, sans-serif;
+    text-decoration: none;
+  }
+
+  html[data-dore-look="minimal"] #content #carousel li:has(:where(#enrolledCheckBox))
+    :is(#bookNowIndicator button, #bookNowIndicator input[type="button"], [data-dore-minimal-drop]):hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--dore-hover) !important;
+  }
+
+  html[data-dore-look="minimal"] #content #carousel li:has(:where(#enrolledCheckBox)) #bookNowIndicator {
+    margin-inline-end: 6px;
+  }
+
+  @media (max-width: 800px) {
+    html[data-dore-look="minimal"] #content #carousel table.classTable:has(> [data-dore-enrolled-columns]) tr.classRow {
+      background: var(--dore-surface);
+    }
+
+    html[data-dore-look="minimal"] #content #carousel table.classTable:has(> [data-dore-enrolled-columns]) tr.classRow.even {
+      background: var(--dore-alternate);
+    }
+
+    html[data-dore-look="minimal"] #content #carousel table.classTable:has(> [data-dore-enrolled-columns]) tr.classRow > td {
+      background: transparent !important;
+    }
+  }
+}
