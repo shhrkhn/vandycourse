@@ -6,7 +6,7 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, 'src/content/index.ts'),
       formats: ['iife'],
-      name: 'VandyRMP',
+      name: 'VandyCourse',
       fileName: () => 'content.js',
     },
     outDir: 'dist',

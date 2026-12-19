@@ -25,14 +25,14 @@ async function save(plan: RegistrationPlan): Promise<void> {
   const badges = { enrolled: 'OK', waitlisted: 'WL', review: '?', failed: '!', cancelled: '' };
   const text = plan.stage === 'finished' ? badges[plan.outcome ?? 'review'] : plan.stage === 'armed' ? 'ARM' : '…';
   await chrome.action.setBadgeText({ text });
-  await chrome.action.setTitle({ title: 'DoreHelm · Anchor · ' + anchorStatus(plan) });
+  await chrome.action.setTitle({ title: 'VandyCourse · Anchor · ' + anchorStatus(plan) });
 }
 
 async function notify(message: string): Promise<void> {
   try {
     await chrome.notifications.create(NOTIFICATION, {
       type: 'basic', iconUrl: chrome.runtime.getURL('icons/icon128.png'),
-      title: 'DoreHelm · Anchor', message,
+      title: 'VandyCourse · Anchor', message,
     });
   } catch {
     // The cart and toolbar still show status when desktop notifications are disabled.
@@ -95,7 +95,7 @@ async function handle(message: RegistrationMessage, sender: chrome.runtime.Messa
     }
     if (message.type === 'REGISTRATION_NOW') {
       if (current && current.stage !== 'finished') return { error: 'Cancel the active Anchor first.' };
-      if (!message.document) return { error: 'Reload YES to reconnect DoreHelm.' };
+      if (!message.document) return { error: 'Reload YES to reconnect VandyCourse.' };
       const plan: RegistrationPlan = {
         id: crypto.randomUUID(), tabId, cart: message.cart, choices: message.choices,
         when: Date.now(), document: message.document, stage: 'selecting',

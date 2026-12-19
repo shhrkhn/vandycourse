@@ -1267,7 +1267,7 @@
     html[data-dore-look="redesign"] .dore-redesign-columns[data-dore-week-view] .dore-week-rail { padding-bottom: 74px; }
     html[data-dore-look="redesign"] .dore-redesign-shortcuts .dore-mobile-filters,
     html[data-dore-look="redesign"] .dore-redesign-mobile:not([hidden]) { display: block; }
-    html[data-dore-look="redesign"]:has(.dore-redesign-mobile:not([hidden])) #dorehelm-enrollment {
+    html[data-dore-look="redesign"]:has(.dore-redesign-mobile:not([hidden])) #vandycourse-enrollment {
       --dore-anchor-mobile-bottom: 84px;
     }
     html[data-dore-look="redesign"] .dore-redesign-results { padding-bottom: 74px; }

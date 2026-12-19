@@ -95,7 +95,7 @@ function foldLine(line: string) {
 }
 
 export async function buildScheduleCalendar(sections: ExportSection[], term: string) {
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DoreHelm//YES weekly schedule//EN', 'CALSCALE:GREGORIAN'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//VandyCourse//YES weekly schedule//EN', 'CALSCALE:GREGORIAN'];
   const stamp = formatDate(Date.now());
   const included = new Set<string>();
   let skipped = 0;
@@ -114,7 +114,7 @@ export async function buildScheduleCalendar(sections: ExportSection[], term: str
         added = true;
         if (included.has(key)) continue;
         included.add(key);
-        lines.push('BEGIN:VEVENT', 'UID:' + key + '@dorehelm', 'DTSTAMP:' + stamp, 'DTSTART:' + begins, 'DTEND:' + finishes,
+        lines.push('BEGIN:VEVENT', 'UID:' + key + '@vandycourse', 'DTSTAMP:' + stamp, 'DTSTART:' + begins, 'DTEND:' + finishes,
           'SUMMARY:' + escapeText(course + ' · ' + title));
         if (location) lines.push('LOCATION:' + escapeText(location));
         lines.push('END:VEVENT');

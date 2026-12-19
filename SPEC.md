@@ -1,4 +1,4 @@
-# SPEC.md — DoreHelm: Mock Demo Interface Contract
+# SPEC.md — VandyCourse: Mock Demo Interface Contract
 
 **Status: FROZEN (rev 2, 2026-07-27).** This is the shared source of truth for three
 parallel workstreams: the mock demo page (`docs/demo/`), the GIF recorder
@@ -24,13 +24,13 @@ Non-goals: no real RMP network calls, no build step, no frameworks, no real facu
 
 GitHub Pages is served from the **`main` branch, `/docs` folder**. The privacy
 policy lives at `docs/index.md` and is published at
-`https://shaheerkhan.org/dorehelm/`. The demo lives one level down.
+`https://shaheerkhan.org/vandycourse/`. The demo lives one level down.
 
 ```
 docs/
-  index.md              # privacy policy at /dorehelm/
+  index.md              # privacy policy at /vandycourse/
   demo/
-    index.html          # the demo page      -> /dorehelm/demo/
+    index.html          # the demo page      -> /vandycourse/demo/
     styles.css          # all styling
     demo.js             # table render + toggle + animation + state signal
     seed-data.js        # the fabricated course/professor data (§8)
@@ -45,8 +45,8 @@ Canonical URLs and paths:
 
 | Thing              | Value                                                          |
 |--------------------|----------------------------------------------------------------|
-| Live demo          | `https://shaheerkhan.org/dorehelm/demo/`     |
-| Privacy policy     | `https://shaheerkhan.org/dorehelm/`          |
+| Live demo          | `https://shaheerkhan.org/vandycourse/demo/`     |
+| Privacy policy     | `https://shaheerkhan.org/vandycourse/`          |
 | GIF on disk        | `docs/demo/demo.gif`                                            |
 | GIF from README    | `docs/demo/demo.gif` (README is at repo root — relative path)   |
 

@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "DoreHelm",
+  "name": "VandyCourse",
   "version": "1.0.0",
   "description": "Compare professor ratings in Vanderbilt YES, build conflict-free class schedules, customize YES, and schedule enrollment.",
-  "homepage_url": "https://github.com/shhrkhn/dorehelm",
+  "homepage_url": "https://github.com/shhrkhn/vandycourse",
   "permissions": ["storage", "alarms", "notifications", "power"],
   "host_permissions": [
     "https://www.ratemyprofessors.com/*",
@@ -45,6 +45,6 @@
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     },
-    "default_title": "Open DoreHelm"
+    "default_title": "Open VandyCourse"
   }
 }

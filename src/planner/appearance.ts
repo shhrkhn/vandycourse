@@ -97,8 +97,8 @@ export function mountAppearanceSettings(): void {
     }
     const raw = contrastRatio(colors.accent, colors.main);
     contrastNote.textContent = raw < TEXT_CONTRAST_MINIMUM
-      ? 'Accent on Main is ' + raw.toFixed(2) + ':1. DoreHelm shades it for links and keeps your chosen color for button fills.'
-      : 'Accent on Main is ' + raw.toFixed(2) + ':1. DoreHelm also checks it against tinted panels.';
+      ? 'Accent on Main is ' + raw.toFixed(2) + ':1. VandyCourse shades it for links and keeps your chosen color for button fills.'
+      : 'Accent on Main is ' + raw.toFixed(2) + ':1. VandyCourse also checks it against tinted panels.';
     renderButtons();
   }
 
@@ -276,7 +276,7 @@ export function mountAppearanceSettings(): void {
     renderLibrary();
     controls.disabled = false;
   }).catch(() => {
-    status.textContent = 'Could not load your appearance. Reload DoreHelm to try again.';
+    status.textContent = 'Could not load your appearance. Reload VandyCourse to try again.';
   });
 }
 

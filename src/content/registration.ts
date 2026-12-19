@@ -459,14 +459,14 @@ export function mountEnrollment(): void {
   const shell = document.createElement('section');
   shell.className = 'rmp-registration';
   shell.hidden = true;
-  shell.setAttribute('aria-label', 'DoreHelm Anchor');
+  shell.setAttribute('aria-label', 'VandyCourse Anchor');
   const launcher = document.createElement('button');
   launcher.type = 'button';
   launcher.className = 'rmp-reg-launcher';
   launcher.textContent = 'Anchor';
-  launcher.setAttribute('aria-controls', 'dorehelm-enrollment-panel');
+  launcher.setAttribute('aria-controls', 'vandycourse-enrollment-panel');
   const panel = document.createElement('div');
-  panel.id = 'dorehelm-enrollment-panel';
+  panel.id = 'vandycourse-enrollment-panel';
   panel.className = 'rmp-reg-panel';
   const header = document.createElement('header');
   header.className = 'rmp-reg-header';
@@ -526,7 +526,7 @@ export function mountEnrollment(): void {
   panel.append(header, form);
   shell.append(launcher, panel);
   const host = document.createElement('div');
-  host.id = 'dorehelm-enrollment';
+  host.id = 'vandycourse-enrollment';
   const shadow = host.attachShadow({ mode: 'open' });
   const style = document.createElement('style');
   style.textContent = REGISTRATION_STYLES;
@@ -541,7 +541,7 @@ export function mountEnrollment(): void {
   let cartClickAt = -Infinity;
   let cartClicks = 0;
   let launcherEnabled = true;
-  let expanded = sessionStorage.getItem('dorehelm.enrollment.open') === 'true';
+  let expanded = sessionStorage.getItem('vandycourse.enrollment.open') === 'true';
   function syncPanel() {
     launcher.setAttribute('aria-expanded', String(expanded));
     launcher.hidden = expanded;
@@ -549,7 +549,7 @@ export function mountEnrollment(): void {
   }
   function setExpanded(open: boolean) {
     expanded = open;
-    sessionStorage.setItem('dorehelm.enrollment.open', String(open));
+    sessionStorage.setItem('vandycourse.enrollment.open', String(open));
     syncPanel();
     (open ? collapse : launcher).focus();
   }
@@ -692,7 +692,7 @@ export function mountEnrollment(): void {
       if (warnings.textContent !== warningText) warnings.textContent = warningText;
       if (status.textContent !== text) status.textContent = text;
     } catch {
-      if (!shell.hidden) status.textContent = 'Reload YES to reconnect DoreHelm.';
+      if (!shell.hidden) status.textContent = 'Reload YES to reconnect VandyCourse.';
     } finally {
       busy = false;
     }
@@ -751,7 +751,7 @@ export function mountEnrollment(): void {
       error = reply.error ?? '';
       if (immediate && reply.plan?.stage === 'selecting') processEnrollment(reply.plan);
     } catch {
-      error = 'Reload YES to reconnect DoreHelm.';
+      error = 'Reload YES to reconnect VandyCourse.';
     } finally {
       starting = false;
       await refresh();

@@ -6,7 +6,7 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, 'src/background/service-worker.ts'),
       formats: ['iife'],
-      name: 'VandyRMPSW',
+      name: 'VandyCourseServiceWorker',
       fileName: () => 'service-worker.js',
     },
     outDir: 'dist',

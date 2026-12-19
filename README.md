@@ -1,4 +1,4 @@
-# DoreHelm
+# VandyCourse
 
 Chrome extension that adds Rate My Professors ratings to Vanderbilt YES and builds class schedules from the sections you save.
 
@@ -8,7 +8,7 @@ Chrome extension that adds Rate My Professors ratings to Vanderbilt YES and buil
 
 ## Live demo
 
-**https://shaheerkhan.org/dorehelm/demo/** — a static mock of the YES results table with a "Simulate extension" toggle. No install, no Vanderbilt login, no extension required. Data on that page is fabricated and the instructor names are fictional.
+**https://shaheerkhan.org/vandycourse/demo/** — a static mock of the YES results table with a "Simulate extension" toggle. No install, no Vanderbilt login, no extension required. Data on that page is fabricated and the instructor names are fictional.
 
 ## Stack
 
@@ -49,7 +49,7 @@ Chrome permissions cover storage, alarms, desktop notifications, keeping the com
 
 ## YES appearance
 
-Open **Appearance** to customize YES Class Search and In Cart. Choose **Original**, **Minimal**, or **Redesign**, then pick a palette for that layout. **Original** with **Vanderbilt (original)** restores YES’s own appearance. Minimal adds the DoreHelm registration toolbar, grouped course sections, and a responsive course layout. Redesign adds a responsive Class Search with filters, seat availability, and a weekly preview of the cart and enrolled sections. Other palettes style the full registration page. Changes apply in open YES tabs and keep the existing controls and registration flow.
+Open **Appearance** to customize YES Class Search and In Cart. Choose **Original**, **Minimal**, or **Redesign**, then pick a palette for that layout. **Original** with **Vanderbilt (original)** restores YES’s own appearance. Minimal adds the VandyCourse registration toolbar, grouped course sections, and a responsive course layout. Redesign adds a responsive Class Search with filters, seat availability, and a weekly preview of the cart and enrolled sections. Other palettes style the full registration page. Changes apply in open YES tabs and keep the existing controls and registration flow.
 
 ## Install / run locally
 
@@ -88,10 +88,10 @@ ffmpeg does not need to be installed — the `ffmpeg-static` devDependency provi
 
 ## Privacy
 
-Saved class sections and reminder times stay in Chrome's local extension storage. The only external lookup sends instructor names to Rate My Professors. See the [privacy policy](https://shaheerkhan.org/dorehelm/).
+Saved class sections and reminder times stay in Chrome's local extension storage. The only external lookup sends instructor names to Rate My Professors. See the [privacy policy](https://shaheerkhan.org/vandycourse/).
 
 ## License and disclaimer
 
 MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Shaheer Khan.
 
-DoreHelm is an independent, unofficial tool. It is not affiliated with, endorsed by, or sponsored by Vanderbilt University or Rate My Professors. "Rate My Professors" and "Vanderbilt" are the property of their respective owners.
+VandyCourse is an independent, unofficial tool. It is not affiliated with, endorsed by, or sponsored by Vanderbilt University or Rate My Professors. "Rate My Professors" and "Vanderbilt" are the property of their respective owners.
