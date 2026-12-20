@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/yes-redesign.css"
+        ],
+        "createdAt": "2026-12-12T00:08:07.535Z",
+        "reason": "Codex review: the 1px neutral line separates adjacent catalog and planner shortcuts inside one shared rounded container."
+      }
+    ]
+  }
+}
